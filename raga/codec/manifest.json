@@ -1,0 +1,34 @@
+{
+  "ragas": [
+    {
+      "name": "Bhairavi",
+      "file": "Bhairavi.json"
+    },
+    {
+      "name": "Bhimpalasi",
+      "file": "Bhimpalasi.json"
+    },
+    {
+      "name": "Bhoopali",
+      "file": "Bhoopali.json"
+    },
+    {
+      "name": "Bihag",
+      "file": "Bihag.json"
+    },
+    {
+      "name": "Jog",
+      "file": "Jog.json"
+    },
+    {
+      "name": "Todi",
+      "file": "Todi.json"
+    }
+  ],
+  "examples": "examples.json",
+  "midi": [
+    "ubiquitin_Bhimpalasi.mid",
+    "ubiquitin_Bhoopali.mid",
+    "ubiquitin_Todi.mid"
+  ]
+}
