@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The arrow of a rāga: check the rāga table | The Beakers</title>
+<meta name="description" content="A draft study measured the one-way steps of 22 Hindustani rāgas in recordings. Singers and teachers are asked to check the āroha and avaroha we used and whether the measured directions match how the rāga is sung.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+/* site palette from the beakers design system; ascent = orange, descent = cyan */
+:root{--bg-dark:#0f172a;--bg-card:#1e293b;--line:#334155;--text:#e2e8f0;--muted:#94a3b8;--up:#f59e0b;--down:#06b6d4;--ok:#10b981;--bad:#f87171;--accent:#8b5cf6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg-dark);color:var(--text);font:400 1rem/1.6 "Plus Jakarta Sans","Segoe UI",sans-serif}
+main{max-width:58rem;margin:0 auto;padding:1.5rem 1rem 4rem}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0 0 .6rem}
+h1{font-size:clamp(2.2rem,7vw,3.6rem)}h2{font-size:1.9rem;margin-top:2.6rem}h3{margin:0 0 .3rem;font-size:1.25rem}
+p,li{max-width:44rem}a{color:var(--down)}.muted{color:var(--muted)}
+.eyebrow{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.card{background:var(--bg-card);border:1px solid var(--line);border-radius:12px;padding:1.1rem;margin-top:1rem}
+.draft{border-left:4px solid var(--up)}
+.grid{display:grid;grid-template-columns:minmax(13rem,17rem) 1fr;gap:1.2rem;align-items:start}
+@media (max-width:680px){.grid{grid-template-columns:1fr}}
+.scale{font-family:ui-monospace,Menlo,monospace;margin:.15rem 0}.scale b{font-family:inherit;display:inline-block;width:5.2rem;color:var(--muted);font-weight:500}
+.tag{display:inline-block;font-size:.75rem;padding:.1rem .55rem;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:.4rem;vertical-align:middle}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin-top:.6rem}th,td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}
+td.n{font-family:ui-monospace,Menlo,monospace;white-space:nowrap}.yes{color:var(--ok)}.no{color:var(--bad)}
+.tw{overflow-x:auto}
+fieldset{border:0;padding:0;margin:.9rem 0 0}legend{font-weight:600;padding:0;margin-bottom:.3rem}
+label.opt{display:inline-flex;align-items:center;gap:.35rem;margin:0 .9rem .3rem 0;cursor:pointer}
+textarea,input[type=text]{width:100%;background:var(--bg-dark);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:.55rem;font:inherit}
+textarea{min-height:4.5rem}
+button{font:600 1rem "Plus Jakarta Sans",sans-serif;background:var(--down);color:#04222a;border:0;border-radius:8px;padding:.7rem 1.1rem;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.key{display:flex;flex-wrap:wrap;gap:.9rem;font-size:.82rem;color:var(--muted)}.key i{display:inline-block;width:1.3rem;border-top:3px solid;vertical-align:middle;margin-right:.3rem}
+svg text{font-family:"Plus Jakarta Sans",sans-serif;fill:var(--text)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">The Beakers · research draft · December 2026</div>
+<h1>The arrow of a rāga</h1>
+<p>A rāga goes up by one path and comes down by another. We turned that rule into something that can be counted. In a recording, how often is Re followed by Sa, and how often is Sa followed by Re? Where the two counts differ, the rāga has a one-way step. We counted these steps in 101 recordings of Hindustani vocal music and compared them with the āroha and avaroha from the textbook.</p>
+<div class="card draft"><strong>We need a musician's eye.</strong> The āroha and avaroha below were written from the standard Bhatkhande forms and have not been checked against print or by a performer. For each rāga, please tell us two things: is the scale written the way you would teach it, and do the one-way steps we measured match how the rāga is sung? Your answers are kept in this browser only. At the bottom, one button copies them so you can send them to Kiran.</div>
+
+<h2>How to read a rāga card</h2>
+<ul>
+<li>Notes: S R G m P D N are shuddha, with shuddha Ma written m. Lower case r g d n are komal. M is tīvra Ma.</li>
+<li>The circle shows the twelve notes. An <span style="color:var(--up)">orange</span> arrow is a step taken only in the ascent, a <span style="color:var(--down)">cyan</span> arrow a step taken only in the descent. Grey lines are steps taken both ways.</li>
+<li>The table lists each one-way step the textbook predicts, and how many times the recordings went each way. Notes were taken by computer from the sung pitch (a note is a pitch held for a tenth of a second or longer), so fast ornaments are partly missed.</li>
+</ul>
+<p class="muted">Result so far: across 18 rāgas the textbook direction matches the recordings on 89% of 91 steps. Rāgas whose scale is the same up and down (Bhoopali, Malkauns) still show strong one-way movement, and we would like to know where you think it comes from. <a href="science.html">The full study, including the comparison with protein sequences, is here.</a></p>
+
+<h2>Rāgas with different ascent and descent</h2>
+<div id="asym"></div>
+
+<h2>Rāgas with the same scale up and down</h2>
+<p>The textbook predicts no one-way steps for these. The recordings still show them. The size is the strength of one-way movement per step, on the same scale as the other rāgas (Bhimpalasi is 0.36).</p>
+<div id="sym"></div>
+
+<h2>Send your answers</h2>
+<div class="card">
+<label for="who"><strong>Your name and tradition or gharānā (optional)</strong></label>
+<input type="text" id="who" autocomplete="off">
+<label for="general" style="display:block;margin-top:.8rem"><strong>Anything else we should know</strong></label>
+<textarea id="general"></textarea>
+<p style="margin-top:1rem"><button type="button" id="copy">Copy my answers</button> <span id="copied" class="muted" role="status"></span></p>
+<p class="muted">If copying does not work on your phone, select the text below and copy it by hand.</p>
+<textarea id="out" readonly style="min-height:9rem" aria-label="Your answers as text"></textarea>
+</div>
+</main>
+
+<script>
+const NAMES=["S","r","R","g","G","m","M","P","d","D","n","N"],IDX=Object.fromEntries(NAMES.map((n,i)=>[n,i]));
+const SCALES={
+"Bhimpalasi":["n S g m P n S","S n D P m g R S"],"Bihag":["N S G m P N S","S N D P M P G m G R S"],"Desh":["S R m P N S","S n D P m G R S"],
+"Jog":["S G m P n S","S n P m G m g S"],"Khamaj":["S G m P D N S","S n D P m G R S"],"Komal Rishabh Asavari":["S r m P d S","S n d P m g r S"],
+"Maru Bihag":["N S G M P N S","S N D P M G R S"],"Marwa":["S r G M D N D S","S N D M G r S"],"Mian Malhar":["S R m R P n D N S","S n P m P g m R S"],
+"Multani":["N S g M P N S","S N d P M g r S"],"Puriya":["N r G M D N S","S N D M G r S"],"Rageshree":["S G m D n S","S n D m G R S"],
+"Saraswati":["S R M P D S","S n D P M R S"],"Shree":["S r M P N S","S N d P M G r S"],"Shuddh Kalyan":["S R G P D S","S N D P M G R S"],
+"Sohani":["S G M D N S","S N D M G r S"],"Todi":["S r g M d N S","S N d P M g r S"],"Yaman":["N R G M D N S","S N D P M G R S"]};
+const SYM=[["Malkauns","S g m d n S","S n d m g S",0.37,2],["Bairagi","S r m P n S","S n P m r S",0.24,2],["Bhoopali","S R G P D S","S D P G R S",0.16,2],["Dhani","S g m P n S","S n P m g S",0.15,2],["Ahir Bhairav","S r G m P D n S","S n D P m G r S",0.12,2],["Bhairavi","S r g m P d n S","S n d P m g r S",0.07,5]];
+// predicted one-way steps: raga, note a, note b, predicted direction, count a→b, count b→a
+const PAIRS=`Bhimpalasi S R R>S 34 106|Bhimpalasi S g S>g 92 89|Bhimpalasi S n n>S 128 144|Bhimpalasi R g g>R 5 120|Bhimpalasi P D D>P 58 105|Bhimpalasi P n P>n 73 53|Bhimpalasi D n n>D 11 81|Bihag S R R>S 29 54|Bihag S G S>G 215 240|Bihag S N N>S 286 278|Bihag R G G>R 13 36|Bihag G m G>m 241 234|Bihag G P P>G 138 162|Bihag m P m>P 32 26|Bihag P D D>P 5 17|Bihag P N P>N 75 90|Bihag D N N>D 10 25|Desh S N N>S 12 15|Desh G m m>G 1 9|Desh P D D>P 0 12|Jog S g g>S 64 145|Jog S G S>G 244 134|Jog g m m>g 6 72|Jog G m G>m 288 182|Khamaj S R R>S 5 5|Khamaj S G S>G 9 16|Khamaj S n S>n 10 2|Khamaj S N N>S 42 63|Khamaj R G G>R 6 7|Khamaj D n n>D 17 53|Khamaj D N D>N 16 14|Komal Rishabh Asavari S d d>S 9 49|Komal Rishabh Asavari S n S>n 17 6|Komal Rishabh Asavari r g g>r 5 15|Komal Rishabh Asavari r m r>m 15 17|Komal Rishabh Asavari d n n>d 13 38|Maru Bihag S R R>S 10 28|Maru Bihag S G S>G 16 8|Maru Bihag S N N>S 19 28|Maru Bihag R G G>R 0 26|Maru Bihag P D D>P 7 19|Maru Bihag P N P>N 22 5|Maru Bihag D N N>D 0 12|Marwa S D D>S 52 78|Marwa S N S>N 123 68|Marwa D N N>D 166 220|Mian Malhar S n S>n 60 49|Mian Malhar S N N>S 376 509|Mian Malhar R m m>R 26 62|Mian Malhar R P R>P 154 69|Mian Malhar g m g>m 47 27|Mian Malhar g P P>g 17 20|Mian Malhar D n n>D 150 277|Mian Malhar D N D>N 149 22|Multani S r r>S 32 60|Multani S g S>g 46 75|Multani S N N>S 153 163|Multani r g g>r 0 11|Multani P d d>P 19 68|Multani P N P>N 51 38|Multani d N N>d 3 29|Puriya S r r>S 24 49|Puriya r N N>r 3 19|Rageshree S R R>S 11 56|Rageshree S G S>G 68 24|Rageshree R G G>R 0 32|Saraswati S D D>S 8 5|Saraswati S n S>n 27 14|Saraswati D n n>D 16 41|Shree r G G>r 138 298|Shree r M r>M 183 68|Shree G M M>G 25 189|Shree P d d>P 395 322|Shree P N P>N 189 67|Shree d N N>d 22 136|Shuddh Kalyan S D D>S 12 22|Shuddh Kalyan S N S>N 45 15|Shuddh Kalyan G M M>G 3 14|Shuddh Kalyan G P G>P 19 19|Shuddh Kalyan M P P>M 7 25|Shuddh Kalyan D N N>D 13 25|Sohani S r r>S 20 31|Sohani S G S>G 5 16|Todi M P P>M 21 59|Todi M d M>d 61 24|Todi P d d>P 67 74|Yaman S R R>S 43 53|Yaman R N N>R 15 16|Yaman M P P>M 21 31|Yaman M D M>D 7 4|Yaman P D D>P 8 17`
+.split("|").map(s=>{const t=s.split(" "),n=t.length;return{raga:t.slice(0,n-5).join(" "),a:t[n-5],b:t[n-4],pred:t[n-3].split(">"),ab:+t[n-2],ba:+t[n-1]}});
+const NS="http://www.w3.org/2000/svg";
+function el(p,t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e}
+function h(tag,attrs,html){const e=document.createElement(tag);for(const k in attrs||{})e.setAttribute(k,attrs[k]);if(html!=null)e.innerHTML=html;return e}
+function pos(i,r){const th=(i/12)*2*Math.PI-Math.PI/2;return[130+r*Math.cos(th),130+r*Math.sin(th)]}
+let uid=0;
+function wheel(aroS,avaS){
+  const aro=aroS.split(" ").map(n=>IDX[n]),ava=avaS.split(" ").map(n=>IDX[n]),id="w"+(uid++);
+  const svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 0 260 260");svg.setAttribute("width","100%");svg.setAttribute("role","img");svg.setAttribute("aria-label","Note circle: ascent "+aroS+", descent "+avaS);
+  const defs=el(svg,"defs",{});[["u","var(--up)"],["d","var(--down)"]].forEach(([k,c])=>{const m=el(defs,"marker",{id:id+k,viewBox:"0 0 10 10",refX:"8",refY:"5",markerWidth:"6",markerHeight:"6",orient:"auto"});el(m,"path",{d:"M0 0L10 5L0 10z",fill:c})});
+  el(svg,"circle",{cx:130,cy:130,r:98,fill:"none",stroke:"var(--line)","stroke-dasharray":"2 5"});
+  const up={},dn={};for(let i=0;i<aro.length-1;i++)up[aro[i]+">"+aro[i+1]]=1;for(let i=0;i<ava.length-1;i++)dn[ava[i]+">"+ava[i+1]]=1;
+  const done=new Set();
+  function edge(a,b,c){const p=pos(a,85),q=pos(b,85),mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,cx=mx+(130-mx)*.22,cy=my+(130-my)*.22,at={d:`M${p[0]} ${p[1]}Q${cx} ${cy} ${q[0]} ${q[1]}`,fill:"none"};
+    if(c==="c"){at.stroke="var(--line)";at["stroke-width"]=2}else{at.stroke=c==="u"?"var(--up)":"var(--down)";at["stroke-width"]=3;at["marker-end"]=`url(#${id}${c})`}el(svg,"path",at)}
+  for(const k of Object.keys({...up,...dn})){if(done.has(k))continue;const[a,b]=k.split(">").map(Number),rev=b+">"+a,f=(up[k]||0)+(dn[k]||0),r=(up[rev]||0)+(dn[rev]||0);done.add(k);done.add(rev);
+    if(f===r)edge(a,b,"c");else if(f>r)edge(a,b,up[k]?"u":"d");else edge(b,a,up[rev]?"u":"d")}
+  const used=new Set([...aro,...ava]);
+  for(let i=0;i<12;i++){const p=pos(i,98),on=used.has(i);el(svg,"circle",{cx:p[0],cy:p[1],r:on?12:4,fill:on?"var(--bg-dark)":"var(--line)",stroke:on?"var(--text)":"none","stroke-width":1.5});if(on)el(svg,"text",{x:p[0],y:p[1]+5,"text-anchor":"middle","font-size":13,"font-weight":600},NAMES[i])}
+  return svg}
+const KEY='<div class="key"><span><i style="border-color:var(--up)"></i>ascent only</span><span><i style="border-color:var(--down)"></i>descent only</span><span><i style="border-color:var(--line)"></i>both ways</span></div>';
+function slug(s){return s.toLowerCase().replace(/[^a-z]+/g,"-")}
+function questions(name,qs){
+  const s=slug(name);let html="";
+  qs.forEach(([key,legend,opts])=>{html+=`<fieldset><legend>${legend}</legend>`+opts.map((o,i)=>`<label class="opt"><input type="radio" name="${s}-${key}" id="${s}-${key}-${i}" value="${o}">${o}</label>`).join("")+`</fieldset>`});
+  html+=`<label for="${s}-note" style="display:block;margin-top:.5rem">Your correction or comment</label><textarea id="${s}-note" data-raga="${name}"></textarea>`;
+  return html}
+const Q_ASYM=[["scale","Is the āroha and avaroha written the way you would teach it?",["Yes","Roughly","No"]],["dir","Do the one-way steps match how the rāga is sung?",["Yes","Mostly","No","Not sure"]]];
+const Q_SYM=[["scale","Is the scale written the way you would teach it?",["Yes","Roughly","No"]],["dir","Would you expect this rāga to sound different backwards?",["Yes","No","Not sure"]]];
+const asym=document.getElementById("asym");
+Object.keys(SCALES).forEach(name=>{
+  const[aro,ava]=SCALES[name],rows=PAIRS.filter(p=>p.raga===name),card=h("section",{class:"card",id:"raga-"+slug(name)});
+  let ok=0;const body=rows.map(p=>{const fwd=p.pred[0]===p.a,nPred=fwd?p.ab:p.ba,nRev=fwd?p.ba:p.ab,v=nPred>nRev?"yes":nPred<nRev?"no":"tie";if(v==="yes")ok++;
+    return`<tr><td class="n">${p.pred[0]} → ${p.pred[1]}</td><td class="n">${nPred}</td><td class="n">${nRev}</td><td class="${v==="yes"?"yes":v==="no"?"no":""}">${v==="yes"?"matches":v==="no"?"opposite":"equal"}</td></tr>`}).join("");
+  card.appendChild(h("h3",{},`${name}<span class="tag">${ok} of ${rows.length} steps match</span>`));
+  const g=h("div",{class:"grid"}),left=h("div",{});left.appendChild(wheel(aro,ava));left.insertAdjacentHTML("beforeend",KEY);g.appendChild(left);
+  g.appendChild(h("div",{},`<p class="scale"><b>Āroha</b>${aro}</p><p class="scale"><b>Avaroha</b>${ava}</p><div class="tw"><table><thead><tr><th scope="col">Textbook says</th><th scope="col">Times sung this way</th><th scope="col">Times sung the other way</th><th scope="col">Recordings</th></tr></thead><tbody>${body}</tbody></table></div>`+questions(name,Q_ASYM)));
+  card.appendChild(g);asym.appendChild(card)});
+const sym=document.getElementById("sym");
+SYM.forEach(([name,aro,ava,size,nrec])=>{const card=h("section",{class:"card",id:"raga-"+slug(name)});
+  card.appendChild(h("h3",{},`${name}<span class="tag">one-way strength ${size.toFixed(2)} · ${nrec} recordings</span>`));
+  const g=h("div",{class:"grid"}),left=h("div",{});left.appendChild(wheel(aro,ava));g.appendChild(left);
+  g.appendChild(h("div",{},`<p class="scale"><b>Āroha</b>${aro}</p><p class="scale"><b>Avaroha</b>${ava}</p><p>Which phrases, resting notes or ornaments give this rāga its direction? Please write them in sargam if you can.</p>`+questions(name,Q_SYM)));
+  card.appendChild(g);sym.appendChild(card)});
+
+// answers: kept in this browser, assembled as plain text
+const STORE="raga-arrow-answers-v1";
+function collect(){const o={};document.querySelectorAll("input[type=radio]:checked").forEach(r=>o[r.name]=r.value);document.querySelectorAll("textarea:not(#out),input[type=text]").forEach(t=>{if(t.value.trim())o[t.id]=t.value});return o}
+function render(){const o=collect(),lines=["The arrow of a rāga: review answers"];
+  if(o.who)lines.push("From: "+o.who);
+  [...Object.keys(SCALES),...SYM.map(s=>s[0])].forEach(name=>{const s=slug(name),a=o[s+"-scale"],d=o[s+"-dir"],n=o[s+"-note"];if(a||d||n)lines.push("",name,"  scale as taught: "+(a||"-"),"  direction: "+(d||"-"),...(n?["  comment: "+n]:[]))});
+  if(o.general)lines.push("","General: "+o.general);
+  document.getElementById("out").value=lines.join("\n");
+  try{localStorage.setItem(STORE,JSON.stringify(o))}catch(e){}}
+try{const o=JSON.parse(localStorage.getItem(STORE)||"{}");for(const k in o){const t=document.getElementById(k);if(t&&"value" in t&&t.type!=="radio")t.value=o[k];else document.querySelectorAll(`input[name="${k}"]`).forEach(r=>{if(r.value===o[k])r.checked=true})}}catch(e){}
+document.addEventListener("input",render);document.addEventListener("change",render);render();
+document.getElementById("copy").addEventListener("click",async()=>{const out=document.getElementById("out"),msg=document.getElementById("copied");
+  try{await navigator.clipboard.writeText(out.value);msg.textContent="Copied. Paste it into a message to Kiran."}catch(e){out.focus();out.select();msg.textContent="Select the text below and copy it."}});
+</script>
+</body>
+</html>

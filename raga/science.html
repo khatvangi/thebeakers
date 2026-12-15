@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The arrow of a rāga</title>
+<meta name="claude:search" content="Research page on direction in rāga music and in protein sequences. It explains how the ascent and descent of a rāga (āroha and avaroha) create one-way loops between notes, lets the reader pick a rāga and see its loops on a twelve-note circle, and reports measurements from 101 Hindustani recordings and 447,801 protein domains with charts and a comparison table. Indigo and saffron science explainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* layout: one reading column (max 46rem), figures break out to 60rem; ascent = saffron, descent = teal, net loop = ink */
+:root{--bg:#f3f4f9;--panel:#ffffff;--ink:#1b1f3b;--muted:#5d6382;--line:#d5d8e6;--up:#c9730a;--down:#0f7f86;--accent:#3b3fa8;
+--display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"IBM Plex Sans","Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12142a;--panel:#1b1e3a;--ink:#eceefb;--muted:#a3a8c7;--line:#343861;--up:#f0a441;--down:#4fc3c9;--accent:#9ea2ff}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12142a;--panel:#1b1e3a;--ink:#eceefb;--muted:#a3a8c7;--line:#343861;--up:#f0a441;--down:#4fc3c9;--accent:#9ea2ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 1.02rem/1.6 var(--body)}
+main{max-width:60rem;margin:0 auto;padding:2rem 1.1rem 4rem}section{margin-top:3.2rem}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.12;margin:0 0 .6rem}h2{font-size:1.7rem}h3{font-size:1.1rem}
+p,ul,ol{max-width:46rem}a{color:var(--accent)}.muted{color:var(--muted)}.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1.1rem}svg text{font-family:var(--body);fill:var(--ink)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font:500 .8rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(2.2rem,6vw,3.8rem);margin:.5rem 0 1rem}
+.lead{font-size:1.2rem;max-width:44rem}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin-top:1.6rem}
+.pair .panel{border-top:4px solid var(--up)}.pair .panel+.panel{border-top-color:var(--down)}
+.big{font:700 2.4rem/1 var(--display);margin:.2rem 0 .4rem}
+</style>
+<header>
+<div class="eyebrow">B. Kiran · McNeese State University · draft results, December 2026</div>
+<h1>The arrow of a rāga</h1>
+<p class="lead">A rāga climbs by one path and comes down by another. That rule is a measurable quantity, a one-way flow between notes. We measured it in Hindustani performance and, with the same instrument, in protein sequences. Both have an arrow. They keep it in opposite places.</p>
+<div class="pair">
+<div class="panel"><div class="eyebrow">Rāga performance</div><div class="big">0.52 vs 0.10</div>The flow pattern matches between different artists singing the same rāga (0.52) and hardly at all between different rāgas (0.10). The arrow belongs to the rāga.</div>
+<div class="panel"><div class="eyebrow">Protein domains</div><div class="big">0.85 vs 0.24</div>The flow pattern matches between unrelated folds (0.85). Only a smaller part is specific to a superfamily (0.24). The arrow belongs mostly to the chain.</div>
+</div>
+</header>
+
+<style>
+.lab{display:grid;grid-template-columns:minmax(16rem,24rem) 1fr;gap:1.4rem;align-items:start;margin-top:1rem}
+@media (max-width:720px){.lab{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 1rem}
+.chips button{font:500 .9rem var(--body);padding:.35rem .7rem;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.scale{font-family:var(--mono);font-size:.95rem;margin:.2rem 0}.scale b{font-family:var(--body);font-weight:600;display:inline-block;width:5.2rem}
+.key{display:flex;flex-wrap:wrap;gap:1rem;font-size:.85rem;color:var(--muted);margin-top:.6rem}.key i{display:inline-block;width:1.4rem;height:0;border-top:3px solid;vertical-align:middle;margin-right:.3rem}
+</style>
+<section id="idea">
+<h2>Ascent and descent make loops</h2>
+<p>Count how often note a is followed by note b, and how often b is followed by a. If the two counts are equal for every pair, the melody sounds statistically the same backwards. If they differ, there is a net flow, and a net flow always closes into a loop. Wherever the avaroha does not retrace the āroha, the rāga has such a loop. Pick a rāga to see its loops.</p>
+<div class="chips" id="chips" role="group" aria-label="Choose a rāga"></div>
+<div class="lab">
+<div class="panel"><svg id="wheel" viewBox="0 0 320 320" width="100%" role="img" aria-label="Twelve-note circle with the ascent, descent and net loops of the chosen rāga"></svg>
+<div class="key"><span><i style="border-color:var(--up)"></i>ascent only</span><span><i style="border-color:var(--down)"></i>descent only</span><span><i style="border-color:var(--line)"></i>both ways (cancels)</span></div></div>
+<div>
+<h3 id="rname"></h3>
+<p class="scale"><b>Āroha</b><span id="aro"></span></p>
+<p class="scale"><b>Avaroha</b><span id="ava"></span></p>
+<p id="rnote"></p>
+<p class="muted" style="font-size:.9rem">Notes: S R G m P D N are the natural notes with Ma written m, lower case r g d n are the flat (komal) forms and M is the sharp (tīvra) Ma. Scales are the standard textbook forms and are being checked against print.</p>
+</div>
+</div>
+</section>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.8rem;margin:1.2rem 0}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.9rem}.tile .big{font-size:1.9rem}.tile small{color:var(--muted);display:block;line-height:1.35}
+.fig{margin-top:1.2rem;overflow-x:auto}.fig svg{min-width:34rem}figcaption{font-size:.9rem;color:var(--muted);margin-top:.5rem;max-width:46rem}figure{margin:0}
+</style>
+<section id="music">
+<h2>What 101 recordings show</h2>
+<p>The Saraga collection gives the sung pitch and the tonic for each recording: 64 rāgas, 11 lead artists, 82,950 note-to-note steps. The test for an arrow reverses each melodic phrase at random and asks whether the real recording stands out.</p>
+<div class="tiles">
+<div class="tile"><div class="big num">94 / 101</div><small>recordings with a clear arrow. On direction-free synthetic melodies the test fires 3% of the time.</small></div>
+<div class="tile"><div class="big num">89%</div><small>of 91 predicted note pairs flow in the direction the textbook āroha and avaroha give (18 rāgas). Most of this follows from which notes each line leaves out.</small></div>
+<div class="tile"><div class="big num">48%</div><small>of recordings by an unseen artist are named correctly from the flow alone. Chance is 3%.</small></div>
+<div class="tile"><div class="big num">0.19</div><small>nats per step, the median size of the arrow in one recording.</small></div>
+</div>
+<figure class="panel fig"><svg id="ragabars" viewBox="0 0 640 430" width="100%" role="img" aria-label="Bar chart of the size of the arrow in 17 rāgas"></svg>
+<figcaption>Size of the arrow (excess irreversibility, nats per step) for rāgas sung by at least two artists with a settled textbook form. Rāgas whose descent retraces the ascent are not smaller as a group (p = 0.18). The two textbook lines give the direction of the arrow and miss part of its size, which sits in characteristic phrases, resting notes and ornaments.</figcaption></figure>
+</section>
+
+<section id="protein">
+<h2>The same test on 447,801 protein domains</h2>
+<p>A protein is read from its N end to its C end. For each pair of amino acids we counted both orders among 79 million neighbours in the ECOD domain set and reversed whole sequences at random as the null.</p>
+<div class="tiles">
+<div class="tile"><div class="big num">173 / 190</div><small>amino-acid pairs prefer one order over the other.</small></div>
+<div class="tile"><div class="big num">0.85</div><small>agreement of the pattern between two sets of unrelated folds, each fold group weighted equally. Reversed sequences give 0.01 ± 0.08.</small></div>
+<div class="tile"><div class="big num">39%</div><small>of the arrow is carried by pairs that contain proline. Their fair share is 10%.</small></div>
+<div class="tile"><div class="big num">16×</div><small>weaker per step than pooled rāga performance (0.0031 against 0.050 nats).</small></div>
+</div>
+<figure class="panel fig"><svg id="pairbars" viewBox="0 0 640 345" width="100%" role="img" aria-label="Bar chart of the twelve most one-way amino-acid pairs"></svg>
+<figcaption>The twelve most one-way neighbour pairs. Each bar is the excess of the named order over its reverse, as a fraction of both. Pro-Glu occurs 257,013 times and Glu-Pro 166,720 times. Proline constrains the residue before it differently from the residue after it, which is the most economical reading; that reading has not been tested here.</figcaption></figure>
+<p>The arrow disappears when each sequence is shuffled, is unchanged when five residues are cut from each end, and is not a drift of composition along the chain (shuffling inside blocks of ten leaves 0.05% of it).</p>
+</section>
+
+<style>
+table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}th{font-family:var(--display)}
+.tw{overflow-x:auto}td.num{white-space:nowrap}
+</style>
+<section id="contrast">
+<h2>Side by side</h2>
+<div class="panel tw"><table>
+<thead><tr><th scope="col">Measured quantity</th><th scope="col">Rāga performance</th><th scope="col">Protein domains</th></tr></thead>
+<tbody>
+<tr><td>Size of the arrow, pooled (nats per step)</td><td class="num">0.050</td><td class="num">0.0031</td></tr>
+<tr><td>Same identity, independent halves</td><td><span class="num">0.52</span> same rāga, different artists</td><td><span class="num">0.24</span> same superfamily, different families, shared part removed</td></tr>
+<tr><td>Different identities</td><td><span class="num">0.10</span> different rāgas</td><td><span class="num">0.85</span> unrelated folds</td></tr>
+<tr><td>Outside prediction of direction</td><td><span class="num">89%</span> from the textbook</td><td>none available</td></tr>
+<tr><td>Main carrier</td><td>the rāga's own one-way steps</td><td>proline</td></tr>
+</tbody></table></div>
+<p style="margin-top:1rem">A rāga is defined so that it can be recognized, and direction is one of the means, so the arrow sits in the identity. A protein family is written in a medium that already has an arrow of its own. This is a contrast between the two systems, and we report it as a contrast.</p>
+</section>
+
+<section id="limits">
+<h2>What is not shown</h2>
+<ul>
+<li>The music data are one collection with 11 lead artists. Only 24 rāgas have two or more artists.</li>
+<li>Notes come from an automatic pitch track. A small arrow shared by all rāgas (small steps go down more often than up) mostly vanishes when notes must last 150 ms or more, so no general melodic arrow is claimed.</li>
+<li>Three recordings have a tonic that disagrees with their own notes. They are kept in the main numbers; removing them changes little.</li>
+<li>The superfamily-specific part of the protein arrow compares remote relatives and can be inherited order.</li>
+<li>The proline explanation is a reading of the table. No structural test has been run.</li>
+</ul>
+<p>Every headline number was recomputed from the raw data by separately written code: 18 of 20 agree exactly and 2 within the spread of random draws.</p><p><a href="./">Singers and teachers: check the rāga table here.</a></p>
+</section>
+</main>
+
+<script>
+const NAMES=["S","r","R","g","G","m","M","P","d","D","n","N"];
+const RAGAS=[
+["Bhimpalasi",[10,0,3,5,7,10,0],[0,10,9,7,5,3,2,0],"Two loops. Up from Sa straight to komal Ga, back through Re. Up from Pa straight to komal Ni, back through Dha. In performance this rāga has one of the largest arrows measured (0.36 nats per step)."],
+["Bhoopali",[0,2,4,7,9,0],[0,9,7,4,2,0],"The descent retraces the ascent, so the textbook predicts no loop. The recordings still show an arrow (0.16), which must come from phrases and ornaments that the two lines do not contain."],
+["Desh",[0,2,5,7,11,0],[0,10,9,7,5,4,2,0],"Shuddha Ni going up, komal Ni coming down, and Ga and Dha only in descent."],
+["Yaman",[11,2,4,6,9,11,0],[0,11,9,7,6,4,2,0],"Sa and Pa are skipped on the way up and touched on the way down."],
+["Jog",[0,4,5,7,10,0],[0,10,7,5,4,5,3,0],"Shuddha Ga going up, komal Ga coming down through a turn on Ma."],
+["Khamaj",[0,4,5,7,9,11,0],[0,10,9,7,5,4,2,0],"Re is left out of the ascent, and Ni changes from shuddha to komal."],
+["Shuddh Kalyan",[0,2,4,7,9,0],[0,11,9,7,6,4,2,0],"Five notes up, seven down. Tīvra Ma and Ni appear only in descent."],
+["Malkauns",[0,3,5,8,10,0],[0,10,8,5,3,0],"Symmetric on paper. In performance it has a large arrow (0.37)."]];
+const NS="http://www.w3.org/2000/svg";
+function el(p,t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e}
+function pos(i,r){const th=(i/12)*2*Math.PI-Math.PI/2;return[160+r*Math.cos(th),160+r*Math.sin(th)]}
+function drawWheel(idx){
+  const [name,aro,ava,note]=RAGAS[idx],svg=document.getElementById("wheel");svg.innerHTML="";
+  const defs=el(svg,"defs",{});
+  [["u","var(--up)"],["d","var(--down)"]].forEach(([id,c])=>{const m=el(defs,"marker",{id:"m"+id,viewBox:"0 0 10 10",refX:"8",refY:"5",markerWidth:"6",markerHeight:"6",orient:"auto"});el(m,"path",{d:"M0 0L10 5L0 10z",fill:c})});
+  el(svg,"circle",{cx:160,cy:160,r:118,fill:"none",stroke:"var(--line)","stroke-dasharray":"2 5"});
+  const up={},dn={};
+  for(let i=0;i<aro.length-1;i++)up[aro[i]+">"+aro[i+1]]=1;
+  for(let i=0;i<ava.length-1;i++)dn[ava[i]+">"+ava[i+1]]=1;
+  const used=new Set([...aro,...ava]);
+  function edge(a,b,cls){const p=pos(a,104),q=pos(b,104),mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,cx=mx+(160-mx)*.22,cy=my+(160-my)*.22;
+    const at={d:`M${p[0]} ${p[1]}Q${cx} ${cy} ${q[0]} ${q[1]}`,fill:"none"};
+    if(cls==="c"){at.stroke="var(--line)";at["stroke-width"]=2}else{at.stroke=cls==="u"?"var(--up)":"var(--down)";at["stroke-width"]=3.2;at["marker-end"]=`url(#m${cls})`}
+    el(svg,"path",at)}
+  const done=new Set();
+  for(const k of Object.keys({...up,...dn})){const [a,b]=k.split(">").map(Number),rev=b+">"+a;if(done.has(k))continue;
+    const f=(up[k]||0)+(dn[k]||0),r=(up[rev]||0)+(dn[rev]||0);done.add(k);done.add(rev);
+    if(f===r)edge(a,b,"c");else if(f>r)edge(a,b,up[k]?"u":"d");else edge(b,a,up[rev]?"u":"d")}
+  for(let i=0;i<12;i++){const p=pos(i,118),on=used.has(i);
+    el(svg,"circle",{cx:p[0],cy:p[1],r:on?13:5,fill:on?"var(--panel)":"var(--line)",stroke:on?"var(--ink)":"none","stroke-width":1.5});
+    if(on)el(svg,"text",{x:p[0],y:p[1]+5,"text-anchor":"middle","font-size":14,"font-weight":600},NAMES[i])}
+  document.getElementById("rname").textContent=name;
+  document.getElementById("aro").textContent=aro.map(i=>NAMES[i]).join(" ");
+  document.getElementById("ava").textContent=ava.map(i=>NAMES[i]).join(" ");
+  document.getElementById("rnote").textContent=note;
+  document.querySelectorAll("#chips button").forEach((b,i)=>b.setAttribute("aria-pressed",i===idx))}
+const chips=document.getElementById("chips");
+RAGAS.forEach((r,i)=>{const b=document.createElement("button");b.type="button";b.id="raga-"+i;b.textContent=r[0];b.onclick=()=>drawWheel(i);chips.appendChild(b)});
+drawWheel(0);
+
+function bars(id,rows,max,ticks,colorOf,labelW,fmt){
+  const svg=document.getElementById(id),W=640,rh=22,top=34,x0=labelW,x1=W-60;
+  ticks.forEach(t=>{const x=x0+(x1-x0)*t/max;el(svg,"line",{x1:x,x2:x,y1:top-6,y2:top+rows.length*rh,stroke:"var(--line)"});el(svg,"text",{x:x,y:top-12,"text-anchor":"middle","font-size":11,fill:"var(--muted)"},String(t))});
+  rows.forEach((r,i)=>{const y=top+i*rh,w=(x1-x0)*r[1]/max;
+    el(svg,"text",{x:x0-8,y:y+14,"text-anchor":"end","font-size":13},r[0]);
+    el(svg,"rect",{x:x0,y:y+3,width:w,height:rh-7,rx:3,fill:colorOf(r)});
+    el(svg,"text",{x:x0+w+6,y:y+14,"font-size":12,"font-family":"IBM Plex Mono, monospace"},fmt(r[1]))})}
+const RG=[["Malkauns",.374,"s"],["Bhimpalasi",.357,"a"],["Bairagi",.241,"s"],["Mian Malhar",.233,"a"],["Shree",.192,"a"],["Bhoopali",.158,"s"],["Sohani",.156,"a"],["Multani",.155,"a"],["Dhani",.149,"s"],["Ahir Bhairon",.121,"s"],["Jog",.113,"a"],["Yaman",.104,"a"],["Todi",.103,"a"],["Bhairavi",.069,"s"],["Marwa",.062,"a"],["Abhogi",.061,"s"],["Bihag",.038,"a"]];
+bars("ragabars",RG,.4,[0,.1,.2,.3,.4],r=>r[2]==="a"?"var(--up)":"var(--down)",120,v=>v.toFixed(2));
+(function(){const s=document.getElementById("ragabars");el(s,"rect",{x:330,y:412,width:12,height:10,rx:2,fill:"var(--up)"});el(s,"text",{x:347,y:421,"font-size":12},"ascent and descent differ");el(s,"rect",{x:500,y:412,width:12,height:10,rx:2,fill:"var(--down)"});el(s,"text",{x:517,y:421,"font-size":12},"descent retraces")})();
+const PR=[["Pro-Glu",.213,1],["Cys-Pro",.164,1],["Trp-Met",.123,0],["Gly-Trp",.122,0],["Ile-Pro",.116,1],["His-Pro",.115,1],["Pro-Gly",.110,1],["Lys-His",.096,0],["Met-Pro",.091,1],["Gly-Lys",.091,0],["Lys-Tyr",.086,0],["Lys-Asn",.086,0]];
+bars("pairbars",PR,.25,[0,.05,.1,.15,.2,.25],r=>r[2]?"var(--accent)":"var(--muted)",90,v=>v.toFixed(3));
+(function(){const s=document.getElementById("pairbars");el(s,"rect",{x:90,y:322,width:12,height:10,rx:2,fill:"var(--accent)"});el(s,"text",{x:107,y:331,"font-size":12},"pair contains proline");el(s,"rect",{x:270,y:322,width:12,height:10,rx:2,fill:"var(--muted)"});el(s,"text",{x:287,y:331,"font-size":12},"no proline")})();
+</script>
+</body>
+</html>
