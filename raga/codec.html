@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protein to rāga and back | The Beakers</title>
+<meta name="claude:search" content="Interactive two-way codec between proteins and Hindustani rāgas. Type or pick a protein, choose a rāga, and hear the protein played as phrases that follow that rāga's measured grammar; type a melody in sargam and read the protein it decodes to. Dark science demo with a note chart, playback and exact round-trip check. Protein music, sonification, raga encoder.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+/* site palette; helix = orange, strand = cyan, coil = slate */
+:root{--bg-dark:#0f172a;--bg-card:#1e293b;--line:#334155;--text:#e2e8f0;--muted:#94a3b8;--helix:#f59e0b;--strand:#06b6d4;--coil:#94a3b8;--ok:#10b981;--bad:#f87171;--accent:#8b5cf6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg-dark);color:var(--text);font:400 1rem/1.6 "Plus Jakarta Sans","Segoe UI",sans-serif}
+main{max-width:58rem;margin:0 auto;padding:1.5rem 1rem 4rem}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0 0 .6rem}
+h1{font-size:clamp(2.2rem,7vw,3.4rem)}h2{font-size:1.8rem;margin-top:2.4rem}
+p,li{max-width:44rem}a{color:var(--strand)}.muted{color:var(--muted)}
+.eyebrow{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.card{background:var(--bg-card);border:1px solid var(--line);border-radius:12px;padding:1.1rem;margin-top:1rem}
+label{display:block;font-weight:600;margin:.8rem 0 .25rem}
+textarea,select{width:100%;background:var(--bg-dark);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:.55rem;font:inherit}
+textarea{font-family:ui-monospace,Menlo,monospace;font-size:.9rem;min-height:4.2rem;word-break:break-all}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.8rem}
+button{font:600 .95rem "Plus Jakarta Sans",sans-serif;border-radius:8px;padding:.55rem .95rem;cursor:pointer;border:1px solid var(--line);background:var(--bg-dark);color:var(--text)}
+button.primary{background:var(--strand);color:#04222a;border-color:var(--strand)}
+button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.roll{overflow-x:auto;margin-top:.8rem;border:1px solid var(--line);border-radius:8px;background:var(--bg-dark)}
+.sargam{font-family:ui-monospace,Menlo,monospace;font-size:.92rem;line-height:2;max-height:14rem;overflow:auto;margin-top:.8rem}
+.sargam span{display:inline-block;margin-right:.7rem;padding:0 .3rem;border-bottom:3px solid var(--coil);white-space:nowrap}
+.sargam span.H{border-color:var(--helix)}.sargam span.E{border-color:var(--strand)}
+.sargam b{color:var(--muted);font-weight:500;margin-right:.3rem}
+.key{display:flex;flex-wrap:wrap;gap:1rem;font-size:.85rem;color:var(--muted);margin-top:.5rem}.key i{display:inline-block;width:1.2rem;border-top:3px solid;vertical-align:middle;margin-right:.3rem}
+.stat{font-family:ui-monospace,Menlo,monospace}.ok{color:var(--ok)}.bad{color:var(--bad)}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:500}
+.tw{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">The Beakers · research draft · December 2026</div>
+<h1>Protein to rāga, and back</h1>
+<p>Here the rāga supplies the grammar and the protein supplies the choices. From every note, a rāga allows a set of short phrases, learned from real recordings. Which phrase is played next is decided by the next amino acid and whether it sits in a helix, a strand or a loop. Every step is a move that singers of that rāga make, and the whole protein can be read back from the notes.</p>
+
+<section class="card">
+<div class="row" id="examples" role="group" aria-label="Example proteins"></div>
+<label for="seq">Amino acid sequence (one-letter code)</label>
+<textarea id="seq" spellcheck="false"></textarea>
+<label for="hec">Secondary structure, one letter per residue: H helix, E strand, C loop <span class="muted" style="font-weight:400">(leave empty to treat every residue as loop)</span></label>
+<textarea id="hec" spellcheck="false"></textarea>
+<label for="raga">Rāga</label>
+<select id="raga"></select>
+<div class="row">
+<button type="button" class="primary" id="play">Play</button>
+<button type="button" id="stop">Stop</button>
+<span id="status" class="muted" role="status"></span>
+</div>
+<p class="stat" id="stats"></p>
+<div class="roll"><svg id="roll" height="230" role="img" aria-label="Notes of the encoded melody over time, coloured by secondary structure"></svg></div>
+<div class="key"><span><i style="border-color:var(--helix)"></i>helix</span><span><i style="border-color:var(--strand)"></i>strand</span><span><i style="border-color:var(--coil)"></i>loop</span></div>
+<div class="sargam" id="sargam" aria-label="The melody in sargam, one group per residue"></div>
+</section>
+
+<h2>The other direction</h2>
+<p>Any melody that stays inside the rāga's grammar decodes to a residue string. Edit the notes below (sargam with <span class="stat">'</span> for the upper octave and <span class="stat">,</span> for the lower) and the protein updates. Lower case r g d n are komal, m is shuddha Ma, M is tīvra Ma.</p>
+<section class="card">
+<label for="mel">Melody</label>
+<textarea id="mel" spellcheck="false" style="min-height:6rem"></textarea>
+<div class="row"><button type="button" id="fromProtein">Fill from the protein above</button></div>
+<label for="dec">Decoded sequence</label>
+<textarea id="dec" readonly></textarea>
+<label for="dech">Decoded structure</label>
+<textarea id="dech" readonly></textarea>
+<p class="muted" id="decnote"></p>
+</section>
+
+<h2>What was tested, and what it does not do</h2>
+<div class="card tw"><table>
+<thead><tr><th scope="col">Test</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><td>Round trip, 2,000 proteins in 12 rāgas</td><td>Sequence and structure recovered exactly, every time. Two to three notes per residue.</td></tr>
+<tr><td>Is the melody in the rāga?</td><td>A classifier trained on real recordings names the right rāga for 94% of protein melodies from the direction of movement alone (chance 4%). A plain residue-to-note table gets 8%.</td></tr>
+<tr><td>Does the protein make it sound like the rāga?</td><td>No. Shuffled proteins and random letters give the same rāga statistics. The rāga model supplies the rāga; the protein supplies only the path.</td></tr>
+<tr><td>One mutation</td><td>Changes about 7% of the notes; the tune rejoins the original after a median of 9 residues.</td></tr>
+<tr><td>Can you hear helix from strand?</td><td>No. Structure is stored in which of several equivalent phrases is chosen. It decodes exactly but the three states sound alike on average.</td></tr>
+<tr><td>Real recordings decoded to protein</td><td>They read as random sequence with protein-like composition. A protein language model scores them the same as shuffled proteins.</td></tr>
+</tbody></table></div>
+<p class="muted">Rāga grammars come from 2 to 5 recordings each in the Saraga collection, with notes taken by computer from the sung pitch. Yaman and Malkauns had too little data for a codec. <a href="./">Rāga table for musicians</a> · <a href="science.html">The measurement study</a></p>
+</main>
+
+<script>
+const SW=["S","r","R","g","G","m","M","P","d","D","n","N"];
+function noteName(n){const pc=((n%12)+12)%12,o=Math.floor(n/12);return SW[pc]+(o>0?"'".repeat(o):o<0?",".repeat(-o):"")}
+function parseNote(t){const m=/^([SrRgGmMPdDnN])([',]*)$/.exec(t);if(!m)return null;let o=0;for(const c of m[2])o+=c==="'"?1:-1;return SW.indexOf(m[1])+12*o}
+let T=null,EX=null,cur={notes:[],lens:[],hec:""};
+const $=id=>document.getElementById(id);
+function encode(seq,hec){let s=T.start;const notes=[],lens=[],bad=[];
+  for(let i=0;i<seq.length;i++){const c=T.trees[String(s)].filter(e=>e[1]===seq[i]&&e[2]===hec[i]);
+    if(!c.length){bad.push(i+1);lens.push(0);continue}
+    const ph=c[i%c.length][0];notes.push(...ph);lens.push(ph.length);s=ph[ph.length-1]}
+  return{notes,lens,bad}}
+function decode(notes){let s=T.start,buf=[],seq="",hec="",x=0;
+  for(const n of notes){buf.push(n);const tree=T.trees[String(s)];
+    if(!tree){seq+="X";hec+="-";x++;s=T.start;buf=[];continue}
+    const key=buf.join(","),hit=tree.find(e=>e[0].join(",")===key);
+    if(hit){seq+=hit[1];hec+=hit[2];s=n;buf=[]}
+    else if(!tree.some(e=>e[0].slice(0,buf.length).join(",")===key)){seq+="X";hec+="-";x++;s=T.trees[String(n)]?n:T.start;buf=[]}}
+  return{seq,hec,x,left:buf.length}}
+function clean(){const seq=$("seq").value.toUpperCase().replace(/[^ACDEFGHIKLMNPQRSTVWY]/g,"");let hec=$("hec").value.toUpperCase().replace(/[^HEC]/g,"");
+  if(hec.length!==seq.length)hec=hec.length?(hec+"C".repeat(seq.length)).slice(0,seq.length):"C".repeat(seq.length);return{seq,hec}}
+function draw(){const svg=$("roll"),NS="http://www.w3.org/2000/svg";svg.innerHTML="";
+  const all=T.notes,lo=Math.min(...all),hi=Math.max(...all),w=7,H=230,pad=14,n=cur.notes.length;
+  svg.setAttribute("width",Math.max(600,n*w+40));
+  const y=v=>H-pad-(v-lo)/(hi-lo)*(H-2*pad);
+  [0,12].forEach(v=>{if(v>=lo&&v<=hi){const l=document.createElementNS(NS,"line");l.setAttribute("x1",0);l.setAttribute("x2",n*w+40);l.setAttribute("y1",y(v));l.setAttribute("y2",y(v));l.setAttribute("stroke","#334155");svg.appendChild(l);
+    const t=document.createElementNS(NS,"text");t.setAttribute("x",4);t.setAttribute("y",y(v)-3);t.setAttribute("font-size",10);t.setAttribute("fill","#94a3b8");t.textContent=v?"S'":"S";svg.appendChild(t)}});
+  let k=0;const col={H:"var(--helix)",E:"var(--strand)",C:"var(--coil)"};
+  cur.lens.forEach((L,i)=>{for(let j=0;j<L;j++,k++){const r=document.createElementNS(NS,"rect");r.setAttribute("x",20+k*w);r.setAttribute("y",y(cur.notes[k])-3);r.setAttribute("width",w-1);r.setAttribute("height",6);r.setAttribute("rx",2);r.setAttribute("fill",col[cur.hec[i]]);r.id="nt"+k;svg.appendChild(r)}})}
+function update(){if(!T)return;const{seq,hec}=clean(),r=encode(seq,hec);cur={notes:r.notes,lens:r.lens,hec,seq};
+  const back=decode(r.notes),ok=back.seq===seq&&back.hec===hec&&!r.bad.length;
+  $("stats").innerHTML=seq.length?`${seq.length} residues → ${r.notes.length} notes (${(r.notes.length/seq.length).toFixed(2)} per residue) · decoded back: <span class="${ok?"ok":"bad"}">${ok?"exact":"mismatch"}</span>`:"Enter a sequence.";
+  let k=0,html="";cur.lens.forEach((L,i)=>{html+=`<span class="${hec[i]}"><b>${seq[i]}</b>${r.notes.slice(k,k+L).map(noteName).join(" ")}</span>`;k+=L});
+  $("sargam").innerHTML=html;draw()}
+function updateDecode(){if(!T)return;const toks=$("mel").value.trim().split(/\s+/).filter(Boolean),notes=[],badTok=[];
+  toks.forEach(t=>{const n=parseNote(t);if(n===null||!T.notes.includes(n))badTok.push(t);else notes.push(n)});
+  const d=decode(notes);$("dec").value=d.seq;$("dech").value=d.hec;
+  const msg=[];if(badTok.length)msg.push(`${badTok.length} note(s) are not in this rāga's set and were skipped: ${badTok.slice(0,6).join(" ")}`);
+  if(d.x)msg.push(`${d.x} step(s) are moves this rāga's recordings never make; shown as X`);if(d.left)msg.push(`the last ${d.left} note(s) are an unfinished phrase`);
+  $("decnote").textContent=msg.join(". ")||(notes.length?"Every step is inside the grammar.":"")}
+async function loadRaga(file){$("status").textContent="Loading…";T=await (await fetch("codec/"+file)).json();$("status").textContent="";update();updateDecode()}
+// audio: plucked-string-like tone with a soft Sa-Pa drone; starts only from the Play click
+let ctx=null,timer=null,nodes=[];
+function stop(){nodes.forEach(n=>{try{n.stop()}catch(e){}});nodes=[];clearTimeout(timer);document.querySelectorAll("#roll rect").forEach(r=>r.removeAttribute("stroke"));$("status").textContent=""}
+function play(){stop();if(!cur.notes.length)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch(e){$("status").textContent="Audio is not available in this browser.";return}
+  const base=196,dt=0.22,t0=ctx.currentTime+0.1,total=cur.notes.length*dt+1;
+  [[1,0.05],[1.5,0.03],[2,0.03]].forEach(([m,g])=>{const o=ctx.createOscillator(),ga=ctx.createGain();o.type="sine";o.frequency.value=base/2*m;ga.gain.value=g;o.connect(ga).connect(ctx.destination);o.start(t0);o.stop(t0+total);nodes.push(o)});
+  let k=0;cur.lens.forEach(L=>{for(let j=0;j<L;j++,k++){const o=ctx.createOscillator(),ga=ctx.createGain(),t=t0+k*dt,dur=(j===L-1?1.6:1)*dt;
+    o.type="triangle";o.frequency.value=base*Math.pow(2,cur.notes[k]/12);ga.gain.setValueAtTime(0,t);ga.gain.linearRampToValueAtTime(0.22,t+0.02);ga.gain.exponentialRampToValueAtTime(0.001,t+dur);
+    o.connect(ga).connect(ctx.destination);o.start(t);o.stop(t+dur+0.05);nodes.push(o)}});
+  $("status").textContent="Playing";let i=0;const wrap=document.querySelector(".roll");
+  (function tick(){const el=$("nt"+i);if(!el){$("status").textContent="";return}const prev=$("nt"+(i-1));if(prev)prev.removeAttribute("stroke");el.setAttribute("stroke","#fff");
+    if(i%20===0)wrap.scrollLeft=Math.max(0,i*7-60);i++;timer=setTimeout(tick,dt*1000)})()}
+$("play").addEventListener("click",play);$("stop").addEventListener("click",stop);
+$("seq").addEventListener("input",()=>{stop();update()});$("hec").addEventListener("input",()=>{stop();update()});
+$("raga").addEventListener("change",e=>{stop();loadRaga(e.target.value)});
+$("mel").addEventListener("input",updateDecode);
+$("fromProtein").addEventListener("click",()=>{$("mel").value=cur.notes.map(noteName).join(" ");updateDecode()});
+const NAMES={"1UBQA":"Ubiquitin","4INSA":"Insulin A","4INSB":"Insulin B","2LZTA":"Lysozyme","1MBNA":"Myoglobin","1EMAA":"GFP"};
+(async function(){try{
+  const man=await (await fetch("codec/manifest.json")).json();EX=await (await fetch("codec/"+man.examples)).json();
+  man.ragas.forEach(r=>{const o=document.createElement("option");o.value=r.file;o.textContent=r.name;if(r.name==="Bhimpalasi")o.selected=true;$("raga").appendChild(o)});
+  ["1UBQA","4INSA","4INSB","2LZTA","1MBNA","1EMAA"].forEach(id=>{const p=EX.proteins.find(q=>q.chain===id);if(!p)return;const b=document.createElement("button");b.type="button";b.id="ex-"+id;b.textContent=NAMES[id];
+    b.addEventListener("click",()=>{stop();$("seq").value=p.sequence;$("hec").value=p.hec;update()});$("examples").appendChild(b)});
+  const u=EX.proteins.find(q=>q.chain==="1UBQA")||EX.proteins[0];$("seq").value=u.sequence;$("hec").value=u.hec;
+  await loadRaga($("raga").value);$("mel").value=cur.notes.slice(0,60).map(noteName).join(" ");updateDecode();
+}catch(e){$("status").textContent="Could not load the codec data."}})();
+</script>
+</body>
+</html>
