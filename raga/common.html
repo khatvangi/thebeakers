@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A protein sung in a rāga | The Beakers</title>
+<meta name="claude:search" content="Interactive two-way mapping between protein families and Indian rāgas in a common coordinate. Pick a protein family, a member and a rāga; residues that are unusual for the family are played as phrases that are unusual for the rāga. Edit a residue and hear the change, decode the melody back exactly, or read a real recording as a protein. Dark science demo, protein music, sonification, Hindustani and Carnatic.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+/* site palette; expected = cyan, unusual = orange */
+:root{--bg-dark:#0f172a;--bg-card:#1e293b;--line:#334155;--text:#e2e8f0;--muted:#94a3b8;--hot:#f59e0b;--cool:#06b6d4;--ok:#10b981;--bad:#f87171;--accent:#8b5cf6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg-dark);color:var(--text);font:400 1rem/1.6 "Plus Jakarta Sans","Segoe UI",sans-serif}
+main{max-width:58rem;margin:0 auto;padding:1.5rem 1rem 4rem}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0 0 .6rem}
+h1{font-size:clamp(2.2rem,7vw,3.4rem)}h2{font-size:1.8rem;margin-top:2.4rem}
+p,li{max-width:44rem}a{color:var(--cool)}.muted{color:var(--muted)}
+.eyebrow{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.card{background:var(--bg-card);border:1px solid var(--line);border-radius:12px;padding:1.1rem;margin-top:1rem}
+label{display:block;font-weight:600;margin:.8rem 0 .25rem}
+textarea,select{width:100%;background:var(--bg-dark);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:.55rem;font:inherit}
+textarea{font-family:ui-monospace,Menlo,monospace;font-size:.9rem;min-height:4.6rem;word-break:break-all}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.2rem .8rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.8rem}
+button{font:600 .95rem "Plus Jakarta Sans",sans-serif;border-radius:8px;padding:.55rem .95rem;cursor:pointer;border:1px solid var(--line);background:var(--bg-dark);color:var(--text)}
+button.primary{background:var(--cool);color:#04222a;border-color:var(--cool)}
+button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.roll{overflow-x:auto;margin-top:.8rem;border:1px solid var(--line);border-radius:8px;background:var(--bg-dark)}
+.strip{font-family:ui-monospace,Menlo,monospace;font-size:.92rem;line-height:1.9;margin-top:.8rem;word-break:break-all}
+.strip span{display:inline-block;min-width:1.05rem;text-align:center;border-bottom:3px solid var(--cool);margin:0 1px}
+.key{display:flex;flex-wrap:wrap;gap:1rem;font-size:.85rem;color:var(--muted);margin-top:.5rem;align-items:center}
+.ramp{display:inline-block;width:7rem;height:.55rem;border-radius:4px;background:linear-gradient(90deg,var(--cool),var(--hot));vertical-align:middle;margin:0 .4rem}
+.stat{font-family:ui-monospace,Menlo,monospace}.ok{color:var(--ok)}.bad{color:var(--bad)}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:500}
+.tw{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">The Beakers · research draft · December 2026</div>
+<h1>A protein sung in a rāga</h1>
+<p>A protein belongs to a family, and a performance belongs to a rāga. Here nothing assigns a note to an amino acid. Each residue is described only by how expected it is for its family at that position, and the melody makes a choice that is equally expected, or equally unusual, for the rāga. A residue the family nearly always has becomes a phrase the rāga's singers use all the time. A residue the family almost never has becomes a rare turn. The melody decodes back to the protein exactly.</p>
+
+<section class="card">
+<div class="grid">
+<div><label for="fam">Protein family</label><select id="fam"></select></div>
+<div><label for="mem">Member</label><select id="mem"></select></div>
+<div><label for="raga">Rāga</label><select id="raga"></select></div>
+</div>
+<label for="seq">The protein on the family's columns <span class="muted" style="font-weight:400">(one letter per column, - where it has no residue; edit any letter)</span></label>
+<textarea id="seq" spellcheck="false"></textarea>
+<div class="row">
+<button type="button" class="primary" id="play">Play</button>
+<button type="button" id="stop">Stop</button>
+<span id="status" class="muted" role="status"></span>
+</div>
+<p class="stat" id="stats"></p>
+<div class="roll"><svg id="roll" height="230" role="img" aria-label="Notes of the melody over time, coloured by how unusual the residue is for its family"></svg></div>
+<div class="key"><span>expected for the family<span class="ramp"></span>unusual (8 bits or more)</span></div>
+<div class="strip" id="strip" aria-label="Residues, underlined by how unusual each is for the family"></div>
+<p class="muted" id="unusual"></p>
+</section>
+
+<h2>The other direction</h2>
+<p>A recording can be read the same way. Each sung note is described by how expected it is for the rāga after the note before it, and the family supplies the residue that is equally expected at the next column. Choose a recording and a family.</p>
+<section class="card">
+<div class="grid">
+<div><label for="rec">Recording (first 300 notes)</label><select id="rec"></select></div>
+<div><label for="fam2">Read as a member of</label><select id="fam2"></select></div>
+</div>
+<div class="row">
+<button type="button" class="primary" id="play2">Play</button>
+<button type="button" id="stop2">Stop</button>
+</div>
+<label for="dec">Protein read from the recording</label>
+<textarea id="dec" readonly></textarea>
+<p class="muted" id="decnote"></p>
+</section>
+
+<h2>What was tested, and what it does not do</h2>
+<div class="card tw"><table>
+<thead><tr><th scope="col">Test</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><td>Round trip</td><td>200 of 200 test domains recovered exactly from their melodies using only the files this page loads. Changing one note makes the decoder stop or return a different protein.</td></tr>
+<tr><td>Is the melody in the rāga?</td><td>Yes. The direction of movement in the protein melodies matches the rāga's own at r = 0.96. This comes from the rāga model, and a random sequence would give the same.</td></tr>
+<tr><td>Can you hear what is unusual about the protein?</td><td>Yes. How unusual a residue is for its family and how unusual its phrase is for the rāga agree at r = 0.69. A substitution at a conserved column changes the melody by about 7 bits, at a variable column by about 3.</td></tr>
+<tr><td>How many notes?</td><td>About 3 notes per residue for a protein in its own family, 9 if it is forced into another family.</td></tr>
+<tr><td>Is the protein read from a recording a real protein?</td><td>Only as far as the family profile goes. It is recognized as a member of the family, but no better than a random draw from the profile (93.2 against 93.1 bits). Positions are not coupled, so nothing about folding should be read into it.</td></tr>
+</tbody></table></div>
+<p class="muted">Rāga models: 3 to 18 recordings per rāga from the Saraga and CompMusic rāga-recognition collections, notes taken by computer from the sung pitch. Family models: Pfam match columns counted on reference sequences. Members shown without their insert residues. Sargam letters: lower case r g d n are komal, m is shuddha Ma, M is tīvra Ma. <a href="./">Rāga table for musicians</a> · <a href="science.html">The measurement study</a> · <a href="codec.html">Earlier version of this demo</a></p>
+</main>
+
+<script>
+// CORE-BEGIN  (port of common/reference.py; see common/DECODER.md)
+const FLOOR=1e-4,OUT="ACDEFGHIKLMNPQRSTVWY-";
+function columnDist(fam,k){const v=[];for(const o of OUT){const x=fam.columns[k].p[o];v.push(x===undefined?FLOOR:x)}let s=0;for(const x of v)s=s+x;return v.map(x=>x/s)}
+function insertDist(fam){if(fam._ins)return fam._ins;const tot=new Array(20).fill(0);for(let k=0;k<fam.columns.length;k++){const p=columnDist(fam,k);for(let i=0;i<20;i++)tot[i]=tot[i]+p[i]}let s=0;for(const x of tot)s=s+x;return fam._ins=tot.map(x=>x/s)}
+function treeDist(raga,s){raga._t=raga._t||{};if(raga._t[s])return raga._t[s];const L=raga.trees[String(s)];let tot=0;for(const l of L)tot=tot+l[1];const lo=[],hi=[];let c=0;for(const l of L){lo.push(c/tot);c=c+l[1];hi.push(c/tot)}hi[hi.length-1]=1.0;
+  return raga._t[s]={lo,hi,phrase:L.map(l=>l[0]),last:L.map(l=>l[0][l[0].length-1])}}
+function intervals(p){const n=p.length,order=[...Array(n).keys()].sort((i,j)=>(p[j]-p[i])||(i-j)),a=new Array(n),b=new Array(n);let c=0;for(const i of order){a[i]=c;c=c+p[i];b[i]=c}b[order[n-1]]=1.0;return{a,b}}
+function symbolStream(columns,M){const out=[];let k=0;columns.forEach((c,i)=>{if(c>=0){while(k<c){out.push(["del",k]);k++}out.push(["col",c,i]);k=c+1}else out.push(["ins",i])});while(k<M){out.push(["del",k]);k++}return out}
+function encodeSymbol(raga,state,a,b){let lo=0.0,hi=1.0;const out=[];for(let it=0;it<64;it++){const u=Math.max(a,lo),v=Math.min(b,hi),mid=0.5*(u+v),rel=(mid-lo)/(hi-lo),T=treeDist(raga,state);
+    let x=0,y=T.hi.length;while(x<y){const m=(x+y)>>1;if(T.hi[m]<=rel)x=m+1;else y=m}const j=Math.min(Math.max(x,0),T.hi.length-1);
+    const nlo=lo+(hi-lo)*T.lo[j],nhi=lo+(hi-lo)*T.hi[j];out.push([state,j]);lo=nlo;hi=nhi;state=T.last[j];if(a<=lo&&hi<=b)return{leaves:out,state,bits:-Math.log2(hi-lo)}}
+  throw new Error("interval not resolved")}
+function symDist(fam,e){return e[0]==="ins"?insertDist(fam):columnDist(fam,e[1])}
+function encodeDomain(raga,fam,residues,columns){const stream=symbolStream(columns,fam.columns.length);let state=raga.start;const notes=[],per=[];
+  for(const e of stream){const p=symDist(fam,e),k=e[0]==="del"?20:residues[e[0]==="col"?e[2]:e[1]],iv=intervals(p),r=encodeSymbol(raga,state,iv.a[k],iv.b[k]);state=r.state;let n=0;
+    for(const[s,j]of r.leaves){const ph=raga.trees[String(s)][j][0];notes.push(...ph);n+=ph.length}
+    per.push({kind:e[0],col:e[0]==="ins"?-1:e[1],k,n,surprisal:-Math.log2(iv.b[k]-iv.a[k]),melody:r.bits})}
+  return{notes,per}}
+function buildTries(raga){if(raga._trie)return raga._trie;const roots={};for(const s in raga.trees){const root={c:{}};raga.trees[s].forEach((l,j)=>{let nd=root;for(const st of l[0])nd=nd.c[st]||(nd.c[st]={c:{}});nd.leaf=[+s,j]});roots[s]=root}return raga._trie=roots}
+function decodeDomain(raga,fam,notes,columns){const stream=symbolStream(columns,fam.columns.length),roots=buildTries(raga);let state=raga.start,i=0;const out=[];
+  let iv=intervals(symDist(fam,stream[0])),lo=0.0,hi=1.0,node=roots[state];
+  for(const v of notes){node=node.c[v];if(!node)throw new Error("not a continuation");if(!node.leaf)continue;const[s,j]=node.leaf,T=treeDist(raga,s),l2=lo+(hi-lo)*T.lo[j],h2=lo+(hi-lo)*T.hi[j];lo=l2;hi=h2;state=T.last[j];node=roots[state];
+    let k=-1;for(let q=0;q<iv.a.length;q++)if(iv.a[q]<=lo&&hi<=iv.b[q]){k=q;break}
+    if(k>=0){out.push(k);i++;if(i===stream.length)return out;iv=intervals(symDist(fam,stream[i]));lo=0.0;hi=1.0}}
+  return out}
+function noteDist(raga,s){const tot=new Array(raga.notes.length).fill(0);for(const l of raga.trees[String(s)])tot[l[0][0]]=tot[l[0][0]]+l[1];const v=tot.map(x=>x>FLOOR?x:FLOOR);let z=0;for(const x of v)z=z+x;return v.map(x=>x/z)}
+function ragaToProtein(raga,fam,idx){let state=raga.start,cur=[];const prots=[],M=fam.columns.length;
+  for(const v of idx){const iv=intervals(noteDist(raga,state)),mid=0.5*(iv.a[v]+iv.b[v]),jv=intervals(columnDist(fam,cur.length));let j=20;for(let q=0;q<21;q++)if(jv.a[q]<=mid&&mid<jv.b[q]){j=q;break}
+    cur.push(j);state=v;if(cur.length===M){prots.push(cur);cur=[]}}
+  return{prots,left:cur}}
+// CORE-END
+
+const $=id=>document.getElementById(id);
+const SW=["S","r","R","g","G","m","M","P","d","D","n","N"];
+function noteName(n){const pc=((n%12)+12)%12,o=Math.floor(n/12);return SW[pc]+(o>0?"'".repeat(o):o<0?",".repeat(-o):"")}
+const cache={};async function get(path){return cache[path]||(cache[path]=await (await fetch("common/"+path)).json())}
+let MAN=null,EX=null,cur={semis:[],lens:[]};
+// colour for a surprisal in bits: cyan at 0, orange at 8 and above
+function heat(b){const t=Math.max(0,Math.min(1,b/8)),A=[6,182,212],B=[245,158,11];return"rgb("+A.map((x,i)=>Math.round(x+(B[i]-x)*t)).join(",")+")"}
+
+function parseAligned(text,M){const s=text.toUpperCase().replace(/[^ACDEFGHIKLMNPQRSTVWY-]/g,"").slice(0,M).padEnd(M,"-"),res=[],cols=[];for(let k=0;k<M;k++)if(s[k]!=="-"){res.push(OUT.indexOf(s[k]));cols.push(k)}return{s,res,cols}}
+function drawRoll(svg,semis,colors){const NS="http://www.w3.org/2000/svg";svg.innerHTML="";if(!semis.length){svg.setAttribute("width",0);return}
+  const lo=Math.min(...semis),hi=Math.max(...semis),w=7,H=230,row=(H-20)/(hi-lo+1);svg.setAttribute("width",semis.length*w+20);
+  [0,12,-12,7].forEach(s=>{if(s<lo||s>hi)return;const ln=document.createElementNS(NS,"line"),y=H-10-(s-lo+.5)*row;ln.setAttribute("x1",0);ln.setAttribute("x2",semis.length*w+20);ln.setAttribute("y1",y);ln.setAttribute("y2",y);ln.setAttribute("stroke","#334155");ln.setAttribute("stroke-dasharray",s%12===0?"":"3 4");svg.appendChild(ln)});
+  semis.forEach((s,i)=>{const r=document.createElementNS(NS,"rect");r.setAttribute("id",svg.id+"n"+i);r.setAttribute("x",10+i*w);r.setAttribute("y",H-10-(s-lo+1)*row+1);r.setAttribute("width",w-1.5);r.setAttribute("height",Math.max(3,row-2));r.setAttribute("rx",1.5);r.setAttribute("fill",colors[i]);svg.appendChild(r)})}
+
+async function update(){stopAll();const fam=await get("families/"+$("fam").value+".json"),raga=await get("ragas/"+$("raga").value+".json"),M=fam.columns.length;
+  const{s,res,cols}=parseAligned($("seq").value,M);let r;try{r=encodeDomain(raga,fam,res,cols)}catch(e){$("stats").textContent="This sequence could not be encoded.";return}
+  const semis=r.notes.map(i=>raga.notes[i]),colors=[],lens=[];r.per.forEach(p=>{lens.push(p.n);for(let j=0;j<p.n;j++)colors.push(heat(p.surprisal))});
+  cur={semis,lens,svg:"roll"};drawRoll($("roll"),semis,colors);
+  // exact round-trip check
+  let ok=false;try{const d=decodeDomain(raga,fam,r.notes,cols);ok=d.length===r.per.length&&d.every((k,i)=>k===r.per[i].k)}catch(e){}
+  const tot=r.per.reduce((a,p)=>a+p.surprisal,0),nres=res.length||1;
+  $("stats").innerHTML=res.length+" residues on "+M+" columns · "+semis.length+" notes ("+(semis.length/nres).toFixed(1)+" per residue) · "+(tot/nres).toFixed(2)+" bits per residue · decodes back: <span class='"+(ok?"ok'>exact":"bad'>failed")+"</span>";
+  const strip=$("strip");strip.innerHTML="";r.per.forEach(p=>{const sp=document.createElement("span");sp.textContent=OUT[p.k];sp.style.borderColor=heat(p.surprisal);sp.title="column "+(p.col+1)+": "+p.surprisal.toFixed(1)+" bits, "+p.n+" notes";strip.appendChild(sp)});
+  const top=r.per.filter(p=>p.k<20).sort((x,y)=>y.surprisal-x.surprisal).slice(0,5).map(p=>OUT[p.k]+(p.col+1)+" ("+p.surprisal.toFixed(1)+" bits, family expects "+fam.consensus[p.col]+")");
+  $("unusual").textContent=top.length?"Most unusual for the family: "+top.join(" · "):""}
+
+async function loadMembers(){const fam=await get("families/"+$("fam").value+".json"),sel=$("mem");sel.innerHTML="";
+  const add=(t,v)=>{const o=document.createElement("option");o.textContent=t;o.value=v;sel.appendChild(o)};
+  fam.members.forEach(m=>add(m.name,m.on_columns));add("Family consensus",fam.consensus);$("seq").value=sel.value;await update()}
+
+async function updateRec(){stopAll();const ex=EX.raga_to_protein[+$("rec").value],raga=await get("ragas/"+ex.raga+".json"),fam=await get("families/"+$("fam2").value+".json"),r=ragaToProtein(raga,fam,ex.notes);
+  const txt=r.prots.map(p=>p.map(k=>OUT[k]).join("")).concat(r.left.length?[r.left.map(k=>OUT[k]).join("")]:[]);$("dec").value=txt.join("\n");
+  $("decnote").textContent=ex.artist+", "+ex.title+" ("+ex.raga+"). "+ex.notes.length+" notes give "+r.prots.length+" complete pass"+(r.prots.length===1?"":"es")+" over the "+fam.columns.length+" columns of "+fam.name+(r.left.length?", and "+r.left.length+" columns of the next.":".")+" A dash means the protein skips that column.";
+  cur2={semis:ex.notes.map(i=>raga.notes[i]),lens:ex.notes.map(()=>1)}}
+let cur2={semis:[],lens:[]};
+
+// audio: plucked-string-like tone with a soft Sa-Pa drone; starts only from a Play click
+let ctx=null,timer=null,nodes=[];
+function stopAll(){nodes.forEach(n=>{try{n.stop()}catch(e){}});nodes=[];clearTimeout(timer);document.querySelectorAll("#roll rect").forEach(r=>r.removeAttribute("stroke"));$("status").textContent=""}
+function play(c){stopAll();if(!c.semis.length)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch(e){$("status").textContent="Audio is not available in this browser.";return}
+  const base=196,dt=0.22,t0=ctx.currentTime+0.1,total=c.semis.length*dt+1;
+  [[1,0.05],[1.5,0.03],[2,0.03]].forEach(([m,g])=>{const o=ctx.createOscillator(),ga=ctx.createGain();o.type="sine";o.frequency.value=base/2*m;ga.gain.value=g;o.connect(ga).connect(ctx.destination);o.start(t0);o.stop(t0+total);nodes.push(o)});
+  let k=0;c.lens.forEach(L=>{for(let j=0;j<L;j++,k++){const o=ctx.createOscillator(),ga=ctx.createGain(),t=t0+k*dt,dur=(j===L-1&&L>1?1.6:1)*dt;
+    o.type="triangle";o.frequency.value=base*Math.pow(2,c.semis[k]/12);ga.gain.setValueAtTime(0,t);ga.gain.linearRampToValueAtTime(0.22,t+0.02);ga.gain.exponentialRampToValueAtTime(0.001,t+dur);
+    o.connect(ga).connect(ctx.destination);o.start(t);o.stop(t+dur+0.05);nodes.push(o)}});
+  if(!c.svg)return;$("status").textContent="Playing";let i=0;const wrap=document.querySelector(".roll");
+  (function tick(){const el=$(c.svg+"n"+i);if(!el){$("status").textContent="";return}const prev=$(c.svg+"n"+(i-1));if(prev)prev.removeAttribute("stroke");el.setAttribute("stroke","#fff");
+    if(i%20===0)wrap.scrollLeft=Math.max(0,i*7-60);i++;timer=setTimeout(tick,dt*1000)})()}
+
+$("play").addEventListener("click",()=>play(cur));$("stop").addEventListener("click",stopAll);
+$("play2").addEventListener("click",()=>play(cur2));$("stop2").addEventListener("click",stopAll);
+$("fam").addEventListener("change",loadMembers);
+$("mem").addEventListener("change",e=>{$("seq").value=e.target.value;update()});
+$("raga").addEventListener("change",update);$("seq").addEventListener("input",update);
+$("rec").addEventListener("change",updateRec);$("fam2").addEventListener("change",updateRec);
+(async function(){try{
+  MAN=await get("manifest.json");EX=await get(MAN.examples);
+  MAN.families.forEach(f=>{[$("fam"),$("fam2")].forEach(sel=>{const o=document.createElement("option");o.value=f.pfam;o.textContent=f.name+" ("+f.pfam+")";sel.appendChild(o)})});
+  $("fam").value="PF00042";$("fam2").value="PF00042";
+  MAN.ragas.forEach(r=>{const o=document.createElement("option");o.value=r.raga;o.textContent=r.raga+" ("+r.tradition+")";$("raga").appendChild(o)});
+  EX.raga_to_protein.forEach((e,i)=>{const o=document.createElement("option");o.value=i;o.textContent=e.raga+": "+e.artist+", "+e.title;$("rec").appendChild(o)});
+  await loadMembers();await updateRec();
+}catch(e){$("status").textContent="Could not load the mapping data."}})();
+</script>
+</body>
+</html>
