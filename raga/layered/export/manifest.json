@@ -1,0 +1,634 @@
+{
+ "generated": "2026-12-19T08:25:01Z",
+ "what": "layered two-way mapping: the pitch line carries the sequence exactly as final/export does, the break, duration class and ornament class of the same notes carry SS3, burial, torsion class, contact number and 3Di",
+ "coordinate": "as final/export/DECODER.md, with every distribution quantised to 65536 parts so that the nested intervals are exact integers",
+ "order": [
+  "ss3",
+  "rsa3",
+  "torsion",
+  "cn4",
+  "tdi"
+ ],
+ "delay_default": 0,
+ "quantum": 65536,
+ "alphabets": {
+  "ss3": [
+   "C",
+   "E",
+   "H"
+  ],
+  "rsa3": [
+   "0",
+   "1",
+   "2"
+  ],
+  "torsion": [
+   "A",
+   "B",
+   "E",
+   "G",
+   "L",
+   "X"
+  ],
+  "cn4": [
+   "0",
+   "1",
+   "2",
+   "3"
+  ],
+  "tdi": [
+   "A",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "I",
+   "K",
+   "L",
+   "M",
+   "N",
+   "P",
+   "Q",
+   "R",
+   "S",
+   "T",
+   "V",
+   "W",
+   "X",
+   "Y"
+  ]
+ },
+ "generic": [
+  {
+   "layer": "ss3",
+   "level": 0,
+   "context": [],
+   "file": "generic/gen_ss3_0.json",
+   "bytes": 78,
+   "rows_in_table": 1,
+   "rows_kept": 1,
+   "share_of_residues_kept": 1.0
+  },
+  {
+   "layer": "ss3",
+   "level": 1,
+   "context": [
+    "previous state"
+   ],
+   "file": "generic/gen_ss3_1.json",
+   "bytes": 164,
+   "rows_in_table": 4,
+   "rows_kept": 4,
+   "share_of_residues_kept": 1.0
+  },
+  {
+   "layer": "ss3",
+   "level": 2,
+   "context": [
+    "previous state",
+    "aa"
+   ],
+   "file": "generic/gen_ss3_2.json",
+   "bytes": 2180,
+   "rows_in_table": 80,
+   "rows_kept": 80,
+   "share_of_residues_kept": 1.0
+  },
+  {
+   "layer": "rsa3",
+   "level": 0,
+   "context": [],
+   "file": "generic/gen_rsa3_0.json",
+   "bytes": 79,
+   "rows_in_table": 1,
+   "rows_kept": 1,
+   "share_of_residues_kept": 1.0
+  },
+  {
+   "layer": "rsa3",
+   "level": 1,
+   "context": [
+    "previous state"
+   ],
+   "file": "generic/gen_rsa3_1.json",
+   "bytes": 167,
+   "rows_in_table": 4,
+   "rows_kept": 4,
+   "share_of_residues_kept": 1.0
+  },
+  {
+   "layer": "rsa3",
+   "level": 2,
+   "context": [
+    "previous state",
+    "ss3"
+   ],
+   "file": "generic/gen_rsa3_2.json",
+   "bytes": 400,
+   "rows_in_table": 12,
+   "rows_kept": 12,
+   "share_of_residues_kept": 1.0
+  },
+  {
+   "layer": "rsa3",
+   "level": 3,
+   "context": [
+    "previous state",
+    "ss3",
+    "aa"
+   ],
+   "file": "generic/gen_rsa3_3.json",
+   "bytes": 6347,
+   "rows_in_table": 240,
+   "rows_kept": 240,
+   "share_of_residues_kept": 1.0
+  },
+  {
+   "layer": "torsion",
+   "level": 0,
+   "context": [],
+   "file": "generic/gen_torsion_0.json",
+   "bytes": 105,
+   "rows_in_table": 1,
+   "rows_kept": 1,
+   "share_of_residues_kept": 1.0
+  },
+  {
+   "layer": "torsion",
+   "level": 1,
+   "context": [
+    "previous state"
+   ],
+   "file": "generic/gen_torsion_1.json",
+   "bytes": 391,
+   "rows_in_table": 7,
+   "rows_kept": 7,
+   "share_of_residues_kept": 1.0
+  },
+  {
+   "layer": "torsion",
+   "level": 2,
+   "context": [
+    "previous state",
+    "rsa3"
+   ],
+   "file": "generic/gen_torsion_2.json",
+   "bytes": 1017,
+   "rows_in_table": 21,
+   "rows_kept": 21,
+   "share_of_residues_kept": 1.0
+  },
+  {
+   "layer": "torsion",
+   "level": 3,
+   "context": [
+    "previous state",
+    "rsa3",
+    "ss3"
+   ],
+   "file": "generic/gen_torsion_3.json",
+   "bytes": 2301,
+   "rows_in_table": 63,
+   "rows_kept": 63,
+   "share_of_residues_kept": 1.0
+  },
+  {
+   "layer": "torsion",
+   "level": 4,
+   "context": [
+    "previous state",
+    "rsa3",
+    "ss3",
+    "aa"
+   ],
+   "file": "generic/gen_torsion_4.json",
+   "bytes": 31507,
+   "rows_in_table": 1244,
+   "rows_kept": 1244,
+   "share_of_residues_kept": 1.0
+  },
+  {
+   "layer": "cn4",
+   "level": 0,
+   "context": [],
+   "file": "generic/gen_cn4_0.json",
+   "bytes": 87,
+   "rows_in_table": 1,
+   "rows_kept": 1,
+   "share_of_residues_kept": 1.0
+  },
+  {
+   "layer": "cn4",
+   "level": 1,
+   "context": [
+    "previous state"
+   ],
+   "file": "generic/gen_cn4_1.json",
+   "bytes": 237,
+   "rows_in_table": 5,
+   "rows_kept": 5,
+   "share_of_residues_kept": 1.0
+  },
+  {
+   "layer": "cn4",
+   "level": 2,
+   "context": [
+    "previous state",
+    "torsion"
+   ],
+   "file": "generic/gen_cn4_2.json",
+   "bytes": 1074,
+   "rows_in_table": 30,
+   "rows_kept": 30,
+   "share_of_residues_kept": 1.0
+  },
+  {
+   "layer": "cn4",
+   "level": 3,
+   "context": [
+    "previous state",
+    "torsion",
+    "rsa3"
+   ],
+   "file": "generic/gen_cn4_3.json",
+   "bytes": 2738,
+   "rows_in_table": 90,
+   "rows_kept": 90,
+   "share_of_residues_kept": 1.0
+  },
+  {
+   "layer": "cn4",
+   "level": 4,
+   "context": [
+    "previous state",
+    "torsion",
+    "rsa3",
+    "ss3"
+   ],
+   "file": "generic/gen_cn4_4.json",
+   "bytes": 6397,
+   "rows_in_table": 239,
+   "rows_kept": 239,
+   "share_of_residues_kept": 1.0
+  },
+  {
+   "layer": "cn4",
+   "level": 5,
+   "context": [
+    "previous state",
+    "torsion",
+    "rsa3",
+    "ss3",
+    "aa"
+   ],
+   "file": "generic/gen_cn4_5.json",
+   "bytes": 79679,
+   "rows_in_table": 3627,
+   "rows_kept": 3627,
+   "share_of_residues_kept": 1.0
+  },
+  {
+   "layer": "tdi",
+   "level": 0,
+   "context": [],
+   "file": "generic/gen_tdi_0.json",
+   "bytes": 232,
+   "rows_in_table": 1,
+   "rows_kept": 1,
+   "share_of_residues_kept": 1.0
+  },
+  {
+   "layer": "tdi",
+   "level": 1,
+   "context": [
+    "previous state"
+   ],
+   "file": "generic/gen_tdi_1.json",
+   "bytes": 3215,
+   "rows_in_table": 22,
+   "rows_kept": 22,
+   "share_of_residues_kept": 1.0
+  },
+  {
+   "layer": "tdi",
+   "level": 2,
+   "context": [
+    "previous state",
+    "cn4"
+   ],
+   "file": "generic/gen_tdi_2.json",
+   "bytes": 11142,
+   "rows_in_table": 85,
+   "rows_kept": 85,
+   "share_of_residues_kept": 1.0
+  },
+  {
+   "layer": "tdi",
+   "level": 3,
+   "context": [
+    "previous state",
+    "cn4",
+    "torsion"
+   ],
+   "file": "generic/gen_tdi_3.json",
+   "bytes": 44620,
+   "rows_in_table": 505,
+   "rows_kept": 505,
+   "share_of_residues_kept": 1.0
+  },
+  {
+   "layer": "tdi",
+   "level": 4,
+   "context": [
+    "previous state",
+    "cn4",
+    "torsion",
+    "rsa3"
+   ],
+   "file": "generic/gen_tdi_4.json",
+   "bytes": 89616,
+   "rows_in_table": 1347,
+   "rows_kept": 1347,
+   "share_of_residues_kept": 1.0
+  },
+  {
+   "layer": "tdi",
+   "level": 5,
+   "context": [
+    "previous state",
+    "cn4",
+    "torsion",
+    "rsa3",
+    "ss3"
+   ],
+   "file": "generic/gen_tdi_5.json",
+   "bytes": 152288,
+   "rows_in_table": 2970,
+   "rows_kept": 2970,
+   "share_of_residues_kept": 1.0
+  },
+  {
+   "layer": "tdi",
+   "level": 6,
+   "context": [
+    "previous state",
+    "cn4",
+    "torsion",
+    "rsa3",
+    "ss3",
+    "aa"
+   ],
+   "file": "generic/gen_tdi_6.json",
+   "bytes": 194483,
+   "rows_in_table": 29337,
+   "rows_kept": 2478,
+   "share_of_residues_kept": 0.7338
+  }
+ ],
+ "families": [
+  {
+   "pfam": "PF00042",
+   "name": "Globin",
+   "file": "families/PF00042.json",
+   "bytes": 9004,
+   "M": 117,
+   "members": 39
+  },
+  {
+   "pfam": "PF00069",
+   "name": "Pkinase",
+   "file": "families/PF00069.json",
+   "bytes": 24201,
+   "M": 263,
+   "members": 60
+  },
+  {
+   "pfam": "PF00072",
+   "name": "Response_reg",
+   "file": "families/PF00072.json",
+   "bytes": 9813,
+   "M": 111,
+   "members": 60
+  },
+  {
+   "pfam": "PF00240",
+   "name": "ubiquitin",
+   "file": "families/PF00240.json",
+   "bytes": 4545,
+   "M": 72,
+   "members": 18
+  },
+  {
+   "pfam": "PF00378",
+   "name": "ECH_1",
+   "file": "families/PF00378.json",
+   "bytes": 20877,
+   "M": 251,
+   "members": 60
+  },
+  {
+   "pfam": "PF00440",
+   "name": "TetR_N",
+   "file": "families/PF00440.json",
+   "bytes": 3659,
+   "M": 47,
+   "members": 60
+  },
+  {
+   "pfam": "PF00533",
+   "name": "BRCT",
+   "file": "families/PF00533.json",
+   "bytes": 5639,
+   "M": 78,
+   "members": 15
+  },
+  {
+   "pfam": "PF00571",
+   "name": "CBS",
+   "file": "families/PF00571.json",
+   "bytes": 5075,
+   "M": 57,
+   "members": 60
+  },
+  {
+   "pfam": "PF00583",
+   "name": "Acetyltransf_1",
+   "file": "families/PF00583.json",
+   "bytes": 10932,
+   "M": 116,
+   "members": 60
+  },
+  {
+   "pfam": "PF00595",
+   "name": "PDZ",
+   "file": "families/PF00595.json",
+   "bytes": 6628,
+   "M": 81,
+   "members": 41
+  },
+  {
+   "pfam": "PF00903",
+   "name": "Glyoxalase",
+   "file": "families/PF00903.json",
+   "bytes": 13190,
+   "M": 121,
+   "members": 54
+  },
+  {
+   "pfam": "PF13561",
+   "name": "adh_short_C2",
+   "file": "families/PF13561.json",
+   "bytes": 18822,
+   "M": 236,
+   "members": 60
+  }
+ ],
+ "ragas": [
+  {
+   "raga": "Yaman",
+   "file": "ragas/Yaman.json",
+   "bytes": 2981
+  },
+  {
+   "raga": "Bhoopali",
+   "file": "ragas/Bhoopali.json",
+   "bytes": 2973
+  },
+  {
+   "raga": "Todi",
+   "file": "ragas/Todi.json",
+   "bytes": 2978
+  },
+  {
+   "raga": "Bihag",
+   "file": "ragas/Bihag.json",
+   "bytes": 2970
+  },
+  {
+   "raga": "Malkauns",
+   "file": "ragas/Malkauns.json",
+   "bytes": 2982
+  },
+  {
+   "raga": "Bhimpalasi",
+   "file": "ragas/Bhimpalasi.json",
+   "bytes": 2973
+  },
+  {
+   "raga": "Bhairavi",
+   "file": "ragas/Bhairavi.json",
+   "bytes": 2995
+  },
+  {
+   "raga": "Kalyani",
+   "file": "ragas/Kalyani.json",
+   "bytes": 2947
+  },
+  {
+   "raga": "Hanumatodi",
+   "file": "ragas/Hanumatodi.json",
+   "bytes": 2948
+  },
+  {
+   "raga": "Mohanam",
+   "file": "ragas/Mohanam.json",
+   "bytes": 2928
+  }
+ ],
+ "pitch": [
+  {
+   "file": "pitch/families/PF00042.json",
+   "bytes": 21503
+  },
+  {
+   "file": "pitch/families/PF00069.json",
+   "bytes": 53983
+  },
+  {
+   "file": "pitch/families/PF00072.json",
+   "bytes": 20628
+  },
+  {
+   "file": "pitch/families/PF00240.json",
+   "bytes": 15117
+  },
+  {
+   "file": "pitch/families/PF00378.json",
+   "bytes": 49016
+  },
+  {
+   "file": "pitch/families/PF00440.json",
+   "bytes": 9845
+  },
+  {
+   "file": "pitch/families/PF00533.json",
+   "bytes": 15165
+  },
+  {
+   "file": "pitch/families/PF00571.json",
+   "bytes": 10740
+  },
+  {
+   "file": "pitch/families/PF00583.json",
+   "bytes": 23464
+  },
+  {
+   "file": "pitch/families/PF00595.json",
+   "bytes": 15445
+  },
+  {
+   "file": "pitch/families/PF00903.json",
+   "bytes": 26394
+  },
+  {
+   "file": "pitch/families/PF13561.json",
+   "bytes": 44804
+  },
+  {
+   "file": "pitch/ragas/Bhairavi.json",
+   "bytes": 92168
+  },
+  {
+   "file": "pitch/ragas/Bhimpalasi.json",
+   "bytes": 75292
+  },
+  {
+   "file": "pitch/ragas/Bhoopali.json",
+   "bytes": 84685
+  },
+  {
+   "file": "pitch/ragas/Bihag.json",
+   "bytes": 84225
+  },
+  {
+   "file": "pitch/ragas/Hanumatodi.json",
+   "bytes": 88932
+  },
+  {
+   "file": "pitch/ragas/Kalyani.json",
+   "bytes": 85048
+  },
+  {
+   "file": "pitch/ragas/Malkauns.json",
+   "bytes": 97799
+  },
+  {
+   "file": "pitch/ragas/Mohanam.json",
+   "bytes": 66506
+  },
+  {
+   "file": "pitch/ragas/Todi.json",
+   "bytes": 74399
+  },
+  {
+   "file": "pitch/ragas/Yaman.json",
+   "bytes": 83642
+  },
+  {
+   "file": "pitch/reference.py",
+   "bytes": 14843
+  }
+ ]
+}
