@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A protein and its structure, sung in a rāga | The Beakers</title>
+<meta name="claude:search" content="Layered two-way mapping between proteins and Indian rāgas. The pitch line of the melody carries the amino acid sequence; the duration, ornament and phrase breaks of the same notes carry secondary structure, burial, backbone torsion, contact number and the 3Di structural letter. Six worked protein melodies and two recordings read as proteins, with playback and a note chart. Protein music, sonification, Hindustani and Carnatic.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+/* site palette; ornament: steady = slate, glide = orange, oscillation = cyan */
+:root{--bg-dark:#0f172a;--bg-card:#1e293b;--line:#334155;--text:#e2e8f0;--muted:#94a3b8;--hot:#f59e0b;--cool:#06b6d4;--steady:#94a3b8;--ok:#10b981;--accent:#8b5cf6;--strand:#10b981}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg-dark);color:var(--text);font:400 1rem/1.6 "Plus Jakarta Sans","Segoe UI",sans-serif}
+main{max-width:58rem;margin:0 auto;padding:1.5rem 1rem 4rem}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0 0 .6rem}
+h1{font-size:clamp(2.2rem,7vw,3.4rem)}h2{font-size:1.8rem;margin-top:2.4rem}
+p,li{max-width:44rem}a{color:var(--cool)}.muted{color:var(--muted)}
+.eyebrow{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.card{background:var(--bg-card);border:1px solid var(--line);border-radius:12px;padding:1.1rem;margin-top:1rem}
+label{display:block;font-weight:600;margin:.8rem 0 .25rem}
+select{width:100%;background:var(--bg-dark);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:.55rem;font:inherit}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.8rem}
+button{font:600 .95rem "Plus Jakarta Sans",sans-serif;border-radius:8px;padding:.55rem .95rem;cursor:pointer;border:1px solid var(--line);background:var(--bg-dark);color:var(--text)}
+button.primary{background:var(--cool);color:#04222a;border-color:var(--cool)}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.roll{overflow-x:auto;margin-top:.8rem;border:1px solid var(--line);border-radius:8px;background:var(--bg-dark)}
+.key{display:flex;flex-wrap:wrap;gap:.9rem;font-size:.85rem;color:var(--muted);margin-top:.5rem;align-items:center}
+.key i{display:inline-block;width:1rem;height:.6rem;border-radius:2px;vertical-align:middle;margin-right:.3rem}
+.ramp{display:inline-block;width:6rem;height:.55rem;border-radius:4px;background:linear-gradient(90deg,var(--cool),var(--hot));vertical-align:middle;margin:0 .4rem}
+.tracks{overflow-x:auto;margin-top:.8rem}
+.tracks table{border-collapse:collapse;font-family:ui-monospace,Menlo,monospace;font-size:.85rem}
+.tracks th{font:500 .8rem "Plus Jakarta Sans",sans-serif;color:var(--muted);text-align:left;padding:0 .6rem 0 0;white-space:nowrap;position:sticky;left:0;background:var(--bg-card)}
+.tracks td{width:1.05rem;min-width:1.05rem;height:1.35rem;text-align:center;padding:0}
+.stat{font-family:ui-monospace,Menlo,monospace}
+.seq{font-family:ui-monospace,Menlo,monospace;font-size:.88rem;word-break:break-all;line-height:1.7;background:var(--bg-dark);border:1px solid var(--line);border-radius:8px;padding:.55rem;margin:0}
+.data{border-collapse:collapse;width:100%;font-size:.93rem}.data th,.data td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}.data th{color:var(--muted);font-weight:500}
+.tw{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">The Beakers · research draft · December 2026</div>
+<h1>A protein and its structure, sung in a rāga</h1>
+<p>In these melodies the pitch line carries the amino acid sequence, as in the <a href="common.html">earlier demo</a>. The structure of the protein rides on the same notes, in the three things a rāga leaves a singer almost free to choose: how long a note is held, how it is ornamented, and where the phrase breaks. Secondary structure, burial, backbone angles, the number of neighbours and the 3Di structural letter of every residue are all there, and all of them can be read back exactly.</p>
+<p>No property is assigned to any state. A structural state that is usual for the family at that position is sung with durations and ornaments that are usual for the rāga on those notes, and an unusual one with unusual ones.</p>
+
+<section class="card">
+<label for="ex">Protein and rāga</label>
+<select id="ex"></select>
+<div class="row">
+<button type="button" class="primary" id="play">Play</button>
+<button type="button" id="stop">Stop</button>
+<span id="status" class="muted" role="status"></span>
+</div>
+<p class="stat" id="stats"></p>
+<div class="roll"><svg id="roll" height="230" role="img" aria-label="Notes of the melody over time. Width is duration, colour is ornament, gaps are phrase breaks."></svg></div>
+<div class="key"><span><i style="background:var(--steady)"></i>steady</span><span><i style="background:var(--hot)"></i>glide</span><span><i style="background:var(--cool)"></i>oscillation</span><span><i style="background:transparent;border:1px dashed var(--muted)"></i>repeated note, added for room</span></div>
+<div class="tracks"><table id="tracks" aria-label="The protein's layers, one column per residue"></table></div>
+<div class="key"><span>H helix, E strand, C coil</span><span>burial: ● buried, ◐ partly, ○ exposed</span><span>usual for the family<span class="ramp"></span>unusual</span></div>
+</section>
+
+<h2>The other direction</h2>
+<p>A recording read the same way. The sung notes give a sequence of the chosen family, and their real durations, ornaments and breaks give a structure for it. What comes out looks like a member of the family because the family model is on both sides; the performance only chooses which member-like protein is produced.</p>
+<section class="card">
+<label for="rec">Recording (first 300 notes)</label>
+<select id="rec"></select>
+<div class="row">
+<button type="button" class="primary" id="play2">Play</button>
+<button type="button" id="stop2">Stop</button>
+</div>
+<label>Sequence read from the pitch line</label>
+<p class="seq" id="raa"></p>
+<label>Secondary structure read from durations, ornaments and breaks</label>
+<p class="seq" id="rss"></p>
+<p class="muted" id="rnote"></p>
+</section>
+
+<h2>What was tested, and what it does not do</h2>
+<div class="card tw"><table class="data">
+<thead><tr><th scope="col">Test</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><td>Round trip</td><td>200 held-out domains from 12 families, each in 10 rāgas: sequence and all five structural layers recovered exactly in 2,000 of 2,000 codings.</td></tr>
+<tr><td>Cost</td><td>3.4 notes per residue, against 3.15 for the sequence alone. The structure needs about 4.2 bits per residue and the free note properties hold 8 to 10. Where one residue's notes are not enough, the last note is sung again.</td></tr>
+<tr><td>Is it still the rāga?</td><td>The durations and ornaments follow the rāga's own habits on each note; a control with uniform choices is 10 to 100 times further from real recordings. This is expected, since the choices are drawn from tables made from those recordings.</td></tr>
+<tr><td>Can you hear helix from strand?</td><td>No. Helix notes are about 7 ms shorter than strand notes in half-second notes. What can be heard is surprise: a scrambled structure makes the notes longer (0.53 s to 0.64 s) and more than doubles the glides.</td></tr>
+<tr><td>One change</td><td>Changing the structure of one residue changes about 7 notes, never before that residue.</td></tr>
+<tr><td>What is not in the melody</td><td>The contact map and 3D coordinates, the domain architecture of the whole protein, and its function. The structural part has no error check: a wrong duration can silently give a different structure, though never a different sequence.</td></tr>
+</tbody></table></div>
+<p class="muted">These are worked examples computed on the server; this page plays them and does not encode new proteins. Durations are drawn at the rāga's median for each class and long silences are shortened for listening. Structures are from experimental coordinates; rāga tables from the Saraga and CompMusic collections. <a href="./">Rāga table for musicians</a> · <a href="science.html">The measurement study</a> · <a href="common.html">Sequence-only demo</a></p>
+</main>
+
+<script>
+const $=id=>document.getElementById(id),AA="ACDEFGHIKLMNPQRSTVWY";
+const cache={};async function get(p){return cache[p]||(cache[p]=await (await fetch("layered/export/"+p)).json())}
+let EX=null,MAN=null,cur=null,cur2=null;
+const ORN=["#94a3b8","#f59e0b","#06b6d4"],SSC={H:"#f59e0b",E:"#10b981",C:"#64748b"},BUR=["●","◐","○"];
+function heat(b,max){const t=Math.max(0,Math.min(1,b/max)),A=[6,182,212],B=[245,158,11];return"rgb("+A.map((x,i)=>Math.round(x+(B[i]-x)*t)).join(",")+")"}
+// one melody as timed notes: [semitone, start s, length s, ornament, appended]
+function timeline(notes,semis,raga){const m=raga.median_note_s,gap=Math.min(raga.pause_s,0.5);let t=0;const out=[];
+  notes.forEach((n,i)=>{if(n[1]&&i>0)t+=gap;const d=m*raga.duration_ratio[n[2]];out.push({s:semis[i],t,d,o:n[3],a:n[4]||0});t+=d});return{notes:out,total:t}}
+function drawRoll(tl){const svg=$("roll"),NS="http://www.w3.org/2000/svg";svg.innerHTML="";const px=70,H=230,ss=tl.notes.map(n=>n.s),lo=Math.min(...ss),hi=Math.max(...ss),row=(H-20)/(hi-lo+1);
+  svg.setAttribute("width",Math.ceil(tl.total*px)+20);
+  [0,12,-12,7].forEach(s=>{if(s<lo||s>hi)return;const ln=document.createElementNS(NS,"line"),y=H-10-(s-lo+.5)*row;ln.setAttribute("x1",0);ln.setAttribute("x2",tl.total*px+20);ln.setAttribute("y1",y);ln.setAttribute("y2",y);ln.setAttribute("stroke","#334155");if(s%12)ln.setAttribute("stroke-dasharray","3 4");svg.appendChild(ln)});
+  tl.notes.forEach((n,i)=>{const r=document.createElementNS(NS,"rect");r.setAttribute("id","n"+i);r.setAttribute("x",10+n.t*px);r.setAttribute("y",H-10-(n.s-lo+1)*row+1);r.setAttribute("width",Math.max(2,n.d*px-1.5));r.setAttribute("height",Math.max(3,row-2));r.setAttribute("rx",1.5);
+    if(n.a){r.setAttribute("fill","none");r.setAttribute("stroke",ORN[n.o]);r.setAttribute("stroke-dasharray","2 2")}else r.setAttribute("fill",ORN[n.o]);svg.appendChild(r)})}
+function drawTracks(x){const A=MAN.alphabets,tb=$("tracks");tb.innerHTML="";const L=x.sequence.length;
+  const rowOf=(name,cell)=>{const tr=document.createElement("tr"),th=document.createElement("th");th.scope="row";th.textContent=name;tr.appendChild(th);for(let i=0;i<L;i++){const td=document.createElement("td");cell(td,i);tr.appendChild(td)}tb.appendChild(tr)};
+  rowOf("Residue",(td,i)=>{td.textContent=x.sequence[i]});
+  rowOf("Secondary structure",(td,i)=>{const s=A.ss3[x.states.ss3[i]];td.textContent=s;td.style.color=SSC[s]});
+  rowOf("Burial",(td,i)=>{td.textContent=BUR[x.states.rsa3[i]];td.style.color="#94a3b8"});
+  rowOf("Backbone angles",(td,i)=>{td.textContent=A.torsion[x.states.torsion[i]];td.style.color="#94a3b8"});
+  rowOf("Neighbours",(td,i)=>{td.textContent=x.states.cn4[i];td.style.color="#94a3b8"});
+  rowOf("3Di letter",(td,i)=>{td.textContent=A.tdi[x.states.tdi[i]].toLowerCase();td.style.color="#94a3b8"});
+  rowOf("Unusual structure",(td,i)=>{const b=x.structure_surprisal_bits[i].reduce((a,v)=>a+v,0);td.style.background=heat(b,10);td.title=b.toFixed(1)+" bits"})}
+async function showEx(){stopAll();const x=EX.protein_to_melody[+$("ex").value],raga=await get("ragas/"+x.raga+".json"),tl=timeline(x.notes,x.note_semitones,raga);
+  cur={tl,roll:true};drawRoll(tl);drawTracks(x);const L=x.sequence.length;
+  $("stats").textContent=L+" residues · "+x.n_notes+" notes ("+(x.n_notes/L).toFixed(1)+" per residue, "+x.appended+" added) · structure "+x.structure_bits_per_residue.toFixed(1)+" bits per residue · "+Math.round(tl.total)+" s"}
+async function showRec(){stopAll();const y=EX.recording_to_protein[+$("rec").value],raga=await get("ragas/"+y.raga+".json"),pr=await get("pitch/ragas/"+y.raga+".json"),A=MAN.alphabets;
+  cur2={tl:timeline(y.notes,y.notes.map(n=>pr.notes[n[0]]),raga)};
+  const aa=[],ss=[];y.proteins.forEach(p=>{aa.push(p.map(c=>c?AA[c[0]]:"-").join(""));ss.push(p.map(c=>c?A.ss3[c[1]]:"-").join(""))});
+  $("raa").textContent=aa.join("  |  ");$("rss").textContent=ss.join("  |  ");
+  $("rnote").textContent=y.recording+", "+y.raga+", read as "+y.family+" ("+y.pfam+", "+y.M+" columns). A dash is a column the protein skips; a bar starts the next pass over the family."}
+
+// audio: triangle tone with a soft Sa-Pa drone; glide bends into the note, oscillation adds a slow shake
+let ctx=null,timer=null,nodes=[];
+function stopAll(){nodes.forEach(n=>{try{n.stop()}catch(e){}});nodes=[];clearTimeout(timer);document.querySelectorAll("#roll rect[data-on]").forEach(r=>{r.removeAttribute("data-on");r.style.filter=""});$("status").textContent=""}
+function play(c){stopAll();if(!c||!c.tl.notes.length)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch(e){$("status").textContent="Audio is not available in this browser.";return}
+  const base=196,t0=ctx.currentTime+0.1,tl=c.tl;
+  [[1,0.05],[1.5,0.03],[2,0.03]].forEach(([m,g])=>{const o=ctx.createOscillator(),ga=ctx.createGain();o.type="sine";o.frequency.value=base/2*m;ga.gain.value=g;o.connect(ga).connect(ctx.destination);o.start(t0);o.stop(t0+tl.total+1);nodes.push(o)});
+  tl.notes.forEach(n=>{const o=ctx.createOscillator(),ga=ctx.createGain(),t=t0+n.t,f=base*Math.pow(2,n.s/12);o.type="triangle";
+    if(n.o===1){o.frequency.setValueAtTime(f*Math.pow(2,-0.8/12),t);o.frequency.exponentialRampToValueAtTime(f,t+n.d*0.7)}else o.frequency.setValueAtTime(f,t);
+    if(n.o===2){const l=ctx.createOscillator(),lg=ctx.createGain();l.frequency.value=6;lg.gain.value=f*0.018;l.connect(lg).connect(o.frequency);l.start(t);l.stop(t+n.d+0.05);nodes.push(l)}
+    ga.gain.setValueAtTime(0,t);ga.gain.linearRampToValueAtTime(0.22,t+0.02);ga.gain.exponentialRampToValueAtTime(0.001,t+n.d*1.05);o.connect(ga).connect(ctx.destination);o.start(t);o.stop(t+n.d*1.05+0.05);nodes.push(o)});
+  if(!c.roll)return;$("status").textContent="Playing";let i=0;const wrap=document.querySelector(".roll"),start=performance.now();
+  (function tick(){const el=$("n"+i);if(!el){$("status").textContent="";return}const prev=$("n"+(i-1));if(prev){prev.removeAttribute("data-on");prev.style.filter=""}el.setAttribute("data-on","1");el.style.filter="brightness(1.8)";
+    if(i%8===0)wrap.scrollLeft=Math.max(0,tl.notes[i].t*70-60);i++;const nx=tl.notes[i];if(!nx){timer=setTimeout(tick,400);return}timer=setTimeout(tick,Math.max(0,nx.t*1000-(performance.now()-start)))})()}
+$("play").addEventListener("click",()=>play(cur));$("stop").addEventListener("click",stopAll);
+$("play2").addEventListener("click",()=>play(cur2));$("stop2").addEventListener("click",stopAll);
+$("ex").addEventListener("change",showEx);$("rec").addEventListener("change",showRec);
+(async function(){try{
+  MAN=await get("manifest.json");EX=await get("examples.json");
+  EX.protein_to_melody.forEach((x,i)=>{const o=document.createElement("option");o.value=i;o.textContent=x.family+" ("+x.chain+") in "+x.raga;$("ex").appendChild(o)});
+  $("ex").value=EX.protein_to_melody.length-1;
+  EX.recording_to_protein.forEach((y,i)=>{const o=document.createElement("option");o.value=i;o.textContent=y.raga+" ("+y.recording+") read as "+y.family;$("rec").appendChild(o)});
+  await showEx();await showRec();
+}catch(e){$("status").textContent="Could not load the mapping data."}})();
+</script>
+</body>
+</html>
