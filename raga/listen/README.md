@@ -5,6 +5,19 @@ Lengths: mapping lengths x the raga's median note; 0.25 s per note for M2, M6, M
 Check = read back from the notes in tracks.json and equal to the source. The drum keeps strength and low hand only: coil and buried read back exactly, helix/strand from the stroke pattern as counted. Full stroke names decode exactly before export.
 Two-part shades are two half-length notes on one pitch. M9b's "release" accent has no code here and is left out. `depth_cents` is peak to peak, as in the timeform export.
 
+**Schema.** `tonic_hz`; `tracks`: `id, title, what, raga, seconds, drone_semitones, voices [{name, notes}], drum`; a note is `[start s, length s, semitones from middle Sa, ornament 0 steady / 1 glide / 2 oscillation, accent 0-2]`, with `depth_cents, rate_hz` added in continuous_ornament; a stroke is `[start s, strength 0-2, low hand 0/1]`. `groups`: `title, what, tracks`. `tests`: `id, question, a, b, answer, why` and optionally `options` (default A, B, Cannot tell).
+
+**Real singing.** Fixed rule: the first recording by sorted id with at least 300 notes in the raga; from the first phrase that starts at 30 s or later to the last phrase end within 60-75 s, or, if no phrase ends there, the last note within 75 s. Source: Indian art music raga recognition dataset, Zenodo 7278506 (features only; no audio is redistributed). Ornament "other" (no clear class) is played steady.
+- real_yaman: H053 (MusicBrainz 37c79233-b5d7-4517-a393-37784702c4ce), from 36.24 s, 32 notes, ends at a phrase end; notes of class "other": 0.
+- real_mohanam: C017 (MusicBrainz 0a1c2ae7-e933-458d-afac-fa081338d5de), from 30.92 s, 67 notes, ends inside a long phrase; notes of class "other": 5.
+- real_kalyani: C042 (MusicBrainz 19b4b0aa-a8fd-43d1-be38-4119abf7f8ca), from 37.32 s, 40 notes, ends at a phrase end; notes of class "other": 1.
+
+**The silences are not all pauses.** The note table keeps only stretches of 100 ms or more within 35 cents of a semitone, so slides and very short notes are missing. Part of the silence where the pitch track still follows a melody (voiced frames; it may be the voice or an accompanying instrument): Yaman 10.2 of 28.0 s, Mohanam 40.8 of 52.8 s, Kalyani 34.3 of 50.8 s. The real pieces therefore sound more broken up than the singing was.
+
+**Controls.** ctrl_random_yaman draws from the note census of the 11 Yaman recordings (octaves kept), rng([20261219, 1]); ctrl_chain_yaman from the S4 chain of sonibench/s45.py, rng([20261219, 2]), first note from the census, the chain running on across silences. Neither repeats a note directly, because the chain was fitted with repeats merged. The census and the chain include H053 itself. Both, and q6 and q7, use the times and the ornaments of real_yaman, so only pitches differ; globin_v1v4_realtime keeps the globin's own ornaments.
+
+**Equal lengths.** q3: both end at 28.00 s, the phrase end of M9a nearest to the end of M2. q4: the shuffled piece ends at 38.49 s, its phrase end nearest to the end of the real one (38.55 s).
+
 | track | s | source | domain | mapping | residues | check passed |
 |---|---|---|---|---|---|---|
 | globin_m2 | 28.2 | sonibench/sb.py | PF00042_346 | M2 | 113/113 | sequence |
@@ -27,13 +40,23 @@ Two-part shades are two half-length notes on one pitch. M9b's "release" accent h
 | globin_m10 | 74.5 | voices/export/Globin_Yaman_M10.json | PF00042_346 | M10 | 112/113 | sequence, coil and buried; helix/strand 112/112 |
 | free_rhythm | 73.4 | timeform/export/fullchain_2gzvA_Malkauns.json | 2gzvA | M9a, free rhythm | 17/114 | sequence, free-rhythm flag |
 | continuous_ornament | 74.2 | timeform/export/ornaments_PF00042_346_Yaman.json | PF00042_346 | M9a, continuous ornament | 57/113 | sequence, exposure level, contact class |
+| real_yaman | 60.9 | mlayers/tables/note_layers.parquet | H053 from 36.2 s | sung notes | none | 32 notes, in order, no overlap |
+| real_mohanam | 74.4 | mlayers/tables/note_layers.parquet | C017 from 30.9 s | sung notes | none | 67 notes, in order, no overlap |
+| real_kalyani | 71.9 | mlayers/tables/note_layers.parquet | C042 from 37.3 s | sung notes | none | 40 notes, in order, no overlap |
+| globin_v1v4_realtime | 60.9 | globin_v1v4 + real_yaman | PF00042_346 | V1+V4, real_yaman rhythm | 18/113 | pitches and ornaments of globin_v1v4 |
+| ctrl_chain_yaman | 60.9 | sonibench/s45.py | none | first-order chain | none | times of real_yaman |
+| ctrl_random_yaman | 60.9 | sonibench/s45.py | none | random notes | none | times of real_yaman |
 | q1_a | 28.8 | sonibench/prep.pkl members | A1C4A5/1086-1133 + O60504/460-507 | M9a duet | 47/48 + 48/48 | sequence, both voices |
 | q1_b | 28.8 | sonibench/prep.pkl members | A5DR93/227-274 + Q6BVC2/250-297 | M9a duet | 46/48 + 46/48 | sequence, both voices |
 | q2_a | 73.2 | voices/vc.py | PF12796_8832 | V1 | 61/88 | sequence, coil and buried; helix/strand 61/61 |
 | q2_b | 74.6 | voices/vc.py | PF02770_6823 | V1 | 72/91 | sequence, coil and buried; helix/strand 72/72 |
-| q3_a | 28.2 | sonibench/sb.py | PF00042_346 | M2 | 113/113 | sequence |
-| q3_b | 67.2 | sonibench2/export/Globin_Yaman.json | PF00042_346 | M9a | 113/113 | sequence |
-| q4_a | 45.5 | voices/vc.py, shuffled | PF00018_137 | V1+V4 | 47/47 | sequence, coil and buried; helix/strand 47/47 |
+| q3_a | 28.0 | sonibench/sb.py | PF00042_346 | M2 | 112/113 | sequence |
+| q3_b | 28.0 | sonibench2/export/Globin_Yaman.json | PF00042_346 | M9a | 54/113 | sequence |
+| q4_a | 38.5 | voices/vc.py, shuffled | PF00018_137 | V1+V4 | 40/47 | sequence, coil and buried; helix/strand 40/40 |
 | q4_b | 38.5 | voices/vc.py | PF00018_137 | V1+V4 | 47/47 | sequence, coil and buried; helix/strand 47/47 |
 | q5_a | 19.8 | voices/vc.py | PF00018_137 | V4 | 47/47 | sequence |
 | q5_b | 19.5 | voices/vc.py, one substitution | PF00018_137 | V4 | 47/47 | sequence |
+| q6_a | 60.9 | real_yaman | H053 | real_yaman rhythm and ornaments | none | times of real_yaman |
+| q6_b | 60.9 | globin_v1v4 pitches | PF00042_346 | real_yaman rhythm and ornaments | none | times of real_yaman |
+| q7_a | 60.9 | globin_v1v4 pitches | PF00042_346 | real_yaman rhythm and ornaments | none | times of real_yaman |
+| q7_b | 60.9 | ctrl_random_yaman | none | real_yaman rhythm and ornaments | none | times of real_yaman |
