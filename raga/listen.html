@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listen: proteins sung in rāgas | The Beakers</title>
+<meta name="claude:search" content="Listening page for protein sonification in Indian rāgas. Play the same protein under different mappings, with a drum line for helix and strand, a tanpura drone, two related proteins sung together, a lineage from ancestor to living protein, and blind listening questions with an answer sheet to copy. Protein music, rāga, sonification test.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+/* site palette; ornament: steady = slate, glide = orange, oscillation = cyan */
+:root{--bg-dark:#0f172a;--bg-card:#1e293b;--line:#334155;--text:#e2e8f0;--muted:#94a3b8;--hot:#f59e0b;--cool:#06b6d4;--steady:#94a3b8;--ok:#10b981;--bad:#f87171;--accent:#8b5cf6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg-dark);color:var(--text);font:400 1rem/1.6 "Plus Jakarta Sans","Segoe UI",sans-serif}
+main{max-width:58rem;margin:0 auto;padding:1.5rem 1rem 5rem}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0 0 .6rem}
+h1{font-size:clamp(2.2rem,7vw,3.4rem)}h2{font-size:1.8rem;margin-top:2.4rem}
+h3{font-size:1.05rem;margin:0 0 .2rem;font-weight:600}
+p,li{max-width:44rem}a{color:var(--cool)}.muted{color:var(--muted)}
+.eyebrow{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.card{background:var(--bg-card);border:1px solid var(--line);border-radius:12px;padding:1rem;margin-top:.8rem}
+.card p{margin:.2rem 0 .6rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+button{font:600 .95rem "Plus Jakarta Sans",sans-serif;border-radius:8px;padding:.5rem .9rem;cursor:pointer;border:1px solid var(--line);background:var(--bg-dark);color:var(--text);min-height:2.6rem}
+button.primary{background:var(--cool);color:#04222a;border-color:var(--cool)}
+button[aria-pressed="true"]{border-color:var(--accent);background:#2a2350}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+label.tog{display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;color:var(--muted);min-height:2.6rem}
+.roll{overflow-x:auto;margin-top:.6rem;border:1px solid var(--line);border-radius:8px;background:var(--bg-dark)}
+.key{display:flex;flex-wrap:wrap;gap:.9rem;font-size:.85rem;color:var(--muted);margin-top:.5rem}
+.key i{display:inline-block;width:1rem;height:.6rem;border-radius:2px;vertical-align:middle;margin-right:.3rem}
+.bar{position:sticky;bottom:0;background:#0b1220;border-top:1px solid var(--line);padding:.6rem 1rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.q{font-weight:600;margin:.2rem 0 .5rem}
+.reveal{margin-top:.5rem;color:var(--muted)}
+textarea{width:100%;min-height:7rem;background:var(--bg-dark);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:.55rem;font:.9rem ui-monospace,Menlo,monospace}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">The Beakers · research draft · December 2026</div>
+<h1>Listen: proteins sung in rāgas</h1>
+<p>Each piece below is a protein turned into a melody by a stated rule. Nothing here has been judged by ear yet; the scores we have come from a computer. Please listen with headphones, and answer the questions at the end without looking at the answers first.</p>
+<p class="muted">The sound is a simple synthesised voice over a tanpura-like drone, not a real instrument. Sa is fixed at the same pitch throughout.</p>
+<div id="groups" aria-live="polite"><p class="muted" id="loading">Loading the pieces…</p></div>
+
+<h2 id="testhead" hidden>Listening questions</h2>
+<p id="testintro" hidden>For each question play both pieces as often as you like, choose, and only then reveal. Your choices stay on this device. Use the button at the end to copy them and send them back.</p>
+<div id="tests"></div>
+<section class="card" id="sheet" hidden>
+<h3>Your answers</h3>
+<textarea id="out" readonly aria-label="Your answers as text"></textarea>
+<div class="row" style="margin-top:.5rem"><button type="button" class="primary" id="copy">Copy answers</button><span class="muted" id="copied" role="status"></span></div>
+</section>
+<p class="muted" style="margin-top:2rem"><a href="./">Rāga table for musicians</a> · <a href="layered.html">Layered demo</a> · <a href="science.html">The measurement study</a></p>
+</main>
+<div class="bar">
+<button type="button" id="stop">Stop</button>
+<label class="tog"><input type="checkbox" id="droneOn" checked> Drone</label>
+<label class="tog"><input type="checkbox" id="drumOn" checked> Drum</label>
+<span class="muted" id="now" role="status"></span>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const ORN=["#94a3b8","#f59e0b","#06b6d4"];
+let DATA=null,ctx=null,nodes=[],timer=null,answers={};
+try{answers=JSON.parse(localStorage.getItem("raga-listen-answers-v1")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("raga-listen-answers-v1",JSON.stringify(answers))}catch(e){}}
+
+// one track drawn as a roll: width is duration, colour is ornament, ticks below are drum strokes
+function drawRoll(svg,tr){const NS="http://www.w3.org/2000/svg";svg.innerHTML="";const px=60,H=170,all=tr.voices.flatMap(v=>v.notes);if(!all.length)return;
+  const lo=Math.min(...all.map(n=>n[2])),hi=Math.max(...all.map(n=>n[2])),row=(H-34)/(hi-lo+1),W=Math.ceil(tr.seconds*px)+20;svg.setAttribute("width",W);svg.setAttribute("height",H);
+  [0,12,-12,7].forEach(s=>{if(s<lo||s>hi)return;const l=document.createElementNS(NS,"line"),y=H-28-(s-lo+.5)*row;l.setAttribute("x1",0);l.setAttribute("x2",W);l.setAttribute("y1",y);l.setAttribute("y2",y);l.setAttribute("stroke","#334155");if(s%12)l.setAttribute("stroke-dasharray","3 4");svg.appendChild(l)});
+  tr.voices.forEach((v,vi)=>v.notes.forEach(n=>{const r=document.createElementNS(NS,"rect");r.setAttribute("x",10+n[0]*px);r.setAttribute("y",H-28-(n[2]-lo+1)*row+1);r.setAttribute("width",Math.max(2,n[1]*px-1.5));r.setAttribute("height",Math.max(3,row-2));r.setAttribute("rx",1.5);
+    r.setAttribute("fill",vi?"none":ORN[n[3]||0]);if(vi){r.setAttribute("stroke","#e2e8f0");r.setAttribute("stroke-width","1")}if(n[4]===2)r.setAttribute("stroke","#fff");svg.appendChild(r)}));
+  (tr.drum||[]).forEach(d=>{const l=document.createElementNS(NS,"line");l.setAttribute("x1",10+d[0]*px);l.setAttribute("x2",10+d[0]*px);l.setAttribute("y1",H-4);l.setAttribute("y2",H-4-[5,10,18][d[1]||0]);l.setAttribute("stroke",d[2]?"#f59e0b":"#94a3b8");l.setAttribute("stroke-width",2);svg.appendChild(l)});
+  const cur=document.createElementNS(NS,"line");cur.setAttribute("class","cur");cur.setAttribute("y1",0);cur.setAttribute("y2",H);cur.setAttribute("stroke","#8b5cf6");cur.setAttribute("stroke-width",2);cur.setAttribute("x1",-5);cur.setAttribute("x2",-5);svg.appendChild(cur)}
+
+function stopAll(){nodes.forEach(n=>{try{n.stop()}catch(e){}});nodes=[];cancelAnimationFrame(timer);document.querySelectorAll(".cur").forEach(c=>{c.setAttribute("x1",-5);c.setAttribute("x2",-5)});document.querySelectorAll("button[data-play]").forEach(b=>b.setAttribute("aria-pressed","false"));$("now").textContent=""}
+function noise(len){const b=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*len),ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
+function play(tr,btn,svg){stopAll();try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch(e){$("now").textContent="Audio is not available in this browser.";return}
+  const base=DATA.tonic_hz||196,t0=ctx.currentTime+0.15,out=ctx.createGain();out.gain.value=0.9;out.connect(ctx.destination);
+  if($("droneOn").checked&&tr.drone!==false){(tr.drone_semitones||[0,7]).concat([12]).forEach((s,i)=>{[1,2].forEach(h=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="sawtooth";o.frequency.value=base/2*Math.pow(2,s/12)*h;const f=ctx.createBiquadFilter();f.type="lowpass";f.frequency.value=900;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(0.018/h,t0+1);g.gain.setValueAtTime(0.018/h,t0+tr.seconds);g.gain.linearRampToValueAtTime(0,t0+tr.seconds+1);o.connect(f).connect(g).connect(out);o.start(t0);o.stop(t0+tr.seconds+1.1);nodes.push(o)})})}
+  tr.voices.forEach((v,vi)=>v.notes.forEach(n=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=t0+n[0],d=Math.max(0.06,n[1]),f=base*Math.pow(2,n[2]/12),depth=(n[5]||(n[3]===2?35:n[3]===1?80:0));
+    o.type=vi?"sine":"triangle";
+    if(n[3]===1){o.frequency.setValueAtTime(f*Math.pow(2,-depth/1200),t);o.frequency.exponentialRampToValueAtTime(f,t+d*0.7)}else o.frequency.setValueAtTime(f,t);
+    if(n[3]===2&&d>0.12){const l=ctx.createOscillator(),lg=ctx.createGain();l.frequency.value=n[6]||5.5;lg.gain.value=f*(Math.pow(2,depth/1200)-1);l.connect(lg).connect(o.frequency);l.start(t);l.stop(t+d+0.05);nodes.push(l)}
+    const peak=(vi?0.12:0.2)*(n[4]===2?1.5:n[4]===1?1.2:1);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+0.02);g.gain.setValueAtTime(peak*0.8,t+d*0.7);g.gain.linearRampToValueAtTime(0.0001,t+d);
+    o.connect(g).connect(out);o.start(t);o.stop(t+d+0.05);nodes.push(o)}));
+  if($("drumOn").checked&&tr.drum&&tr.drum.length){const nb=noise(0.08);tr.drum.forEach(d=>{const t=t0+d[0],gain=[0.10,0.2,0.4][d[1]||0];
+    const s=ctx.createBufferSource(),g=ctx.createGain(),f=ctx.createBiquadFilter();s.buffer=nb;f.type="bandpass";f.frequency.value=1800;g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.07);s.connect(f).connect(g).connect(out);s.start(t);nodes.push(s);
+    if(d[2]){const o=ctx.createOscillator(),g2=ctx.createGain();o.type="sine";o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(70,t+0.18);g2.gain.setValueAtTime(0.5,t);g2.gain.exponentialRampToValueAtTime(0.001,t+0.22);o.connect(g2).connect(out);o.start(t);o.stop(t+0.25);nodes.push(o)}})}
+  if(btn)btn.setAttribute("aria-pressed","true");$("now").textContent="Playing: "+tr.title;
+  const cur=svg&&svg.querySelector(".cur"),wrap=svg&&svg.parentElement;
+  (function tick(){const el=ctx.currentTime-t0;if(el>tr.seconds+0.3){stopAll();return}if(cur){const x=10+Math.max(0,el)*60;cur.setAttribute("x1",x);cur.setAttribute("x2",x);if(wrap&&(x<wrap.scrollLeft+20||x>wrap.scrollLeft+wrap.clientWidth-40))wrap.scrollLeft=Math.max(0,x-40)}timer=requestAnimationFrame(tick)})()}
+
+function trackCard(tr,blindLabel){const c=document.createElement("div");c.className="card";
+  const h=document.createElement("h3");h.textContent=blindLabel||tr.title;c.appendChild(h);
+  if(!blindLabel){const p=document.createElement("p");p.className="muted";p.textContent=tr.what+" ("+Math.round(tr.seconds)+" s)";c.appendChild(p)}
+  const row=document.createElement("div");row.className="row";const b=document.createElement("button");b.type="button";b.className="primary";b.textContent="Play";b.dataset.play="1";b.setAttribute("aria-pressed","false");row.appendChild(b);c.appendChild(row);
+  let svg=null;if(!blindLabel){const w=document.createElement("div");w.className="roll";svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("role","img");svg.setAttribute("aria-label","Notes of "+tr.title);w.appendChild(svg);c.appendChild(w);drawRoll(svg,tr)}
+  b.addEventListener("click",()=>play(tr,b,svg));return c}
+
+function sheet(){const lines=(DATA.tests||[]).map(t=>t.id+": "+(answers[t.id]||"no answer"));$("out").value="Listening answers, "+new Date().toISOString().slice(0,10)+"\n"+lines.join("\n")+(answers._notes?"\nNotes: "+answers._notes:"")}
+function build(){const G=$("groups");G.innerHTML="";const byId={};DATA.tracks.forEach(t=>byId[t.id]=t);
+  (DATA.groups||[]).forEach(g=>{const h=document.createElement("h2");h.textContent=g.title;G.appendChild(h);if(g.what){const p=document.createElement("p");p.textContent=g.what;G.appendChild(p)}
+    g.tracks.forEach(id=>{if(byId[id])G.appendChild(trackCard(byId[id]))})});
+  const k=document.createElement("div");k.className="key";k.innerHTML='<span><i style="background:var(--steady)"></i>steady</span><span><i style="background:var(--hot)"></i>glide</span><span><i style="background:var(--cool)"></i>oscillation</span><span>ticks below: drum strokes (tall = strong, orange = low hand)</span>';G.appendChild(k);
+  const T=$("tests");if((DATA.tests||[]).length){$("testhead").hidden=false;$("testintro").hidden=false;$("sheet").hidden=false}
+  (DATA.tests||[]).forEach((t,i)=>{const c=document.createElement("section");c.className="card";const q=document.createElement("p");q.className="q";q.textContent=(i+1)+". "+t.question;c.appendChild(q);
+    const pair=document.createElement("div");pair.className="row";[["A",t.a],["B",t.b]].forEach(([lab,id])=>{if(byId[id]){const tc=trackCard(byId[id],"Piece "+lab);tc.style.flex="1 1 9rem";tc.style.marginTop="0";pair.appendChild(tc)}});c.appendChild(pair);
+    const ch=document.createElement("div");ch.className="row";ch.style.marginTop=".6rem";const opts=t.options||["A","B","Cannot tell"];const rev=document.createElement("p");rev.className="reveal";rev.hidden=true;rev.textContent="Answer: "+t.answer+(t.why?". "+t.why:"");
+    opts.forEach(o=>{const b=document.createElement("button");b.type="button";b.textContent=o;b.setAttribute("aria-pressed",answers[t.id]===o?"true":"false");b.addEventListener("click",()=>{answers[t.id]=o;save();ch.querySelectorAll("button[data-opt]").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");sheet()});b.dataset.opt="1";ch.appendChild(b)});
+    const rb=document.createElement("button");rb.type="button";rb.textContent="Reveal";rb.addEventListener("click",()=>{if(!answers[t.id]){rev.textContent="Choose first, then reveal.";rev.hidden=false;return}rev.textContent="Answer: "+t.answer+(t.why?". "+t.why:"");rev.hidden=false});ch.appendChild(rb);c.appendChild(ch);c.appendChild(rev);T.appendChild(c)});
+  sheet()}
+$("stop").addEventListener("click",stopAll);
+$("copy").addEventListener("click",async()=>{sheet();try{await navigator.clipboard.writeText($("out").value);$("copied").textContent="Copied"}catch(e){$("out").select();$("copied").textContent="Select and copy the text above"}});
+(async function(){try{DATA=await (await fetch("listen/tracks.json")).json();build()}catch(e){$("loading").textContent="The pieces could not be loaded."}})();
+</script>
+</body>
+</html>
