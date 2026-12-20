@@ -12,7 +12,11 @@ Two-part shades are two half-length notes on one pitch. M9b's "release" accent h
 - real_mohanam: C017 (MusicBrainz 0a1c2ae7-e933-458d-afac-fa081338d5de), from 30.92 s, 67 notes, ends inside a long phrase; notes of class "other": 5.
 - real_kalyani: C042 (MusicBrainz 19b4b0aa-a8fd-43d1-be38-4119abf7f8ca), from 37.32 s, 40 notes, ends at a phrase end; notes of class "other": 1.
 
-**The silences are not all pauses.** The note table keeps only stretches of 100 ms or more within 35 cents of a semitone, so slides and very short notes are missing. Part of the silence where the pitch track still follows a melody (voiced frames; it may be the voice or an accompanying instrument): Yaman 10.2 of 28.0 s, Mohanam 40.8 of 52.8 s, Kalyani 34.3 of 50.8 s. The real pieces therefore sound more broken up than the singing was.
+**Slides.** The note table keeps only stretches of 100 ms or more within 35 cents of a semitone, so slides and very short notes are missing. A gap between two notes that is voiced in the pitch track for at least 60% of its length (it may be the voice or an accompanying instrument) is closed: the earlier note is held to the start of the next one, and if it was steady and the gap is longer than 0.15 s its ornament becomes glide. Starts and pitches do not change. The page plays a glide as a rise into its own note from 80 cents below, so this fills the slide but does not copy it. Other gaps stay silent.
+- Yaman: 21 of 31 gaps closed, 9 notes made glides; voiced but silent 10.2 s before, 5.7 s after; all silence 28.0 s before, 23.5 s after.
+- Mohanam: 57 of 66 gaps closed, 27 notes made glides; voiced but silent 40.8 s before, 5.8 s after; all silence 52.8 s before, 14.8 s after.
+- Kalyani: 32 of 39 gaps closed, 17 notes made glides; voiced but silent 34.3 s before, 8.6 s after; all silence 50.8 s before, 23.4 s after.
+What is still voiced but silent lies in gaps voiced for less than 60%, a slide or short notes next to a real pause.
 
 **Controls.** ctrl_random_yaman draws from the note census of the 11 Yaman recordings (octaves kept), rng([20261219, 1]); ctrl_chain_yaman from the S4 chain of sonibench/s45.py, rng([20261219, 2]), first note from the census, the chain running on across silences. Neither repeats a note directly, because the chain was fitted with repeats merged. The census and the chain include H053 itself. Both, and q6 and q7, use the times and the ornaments of real_yaman, so only pitches differ; globin_v1v4_realtime keeps the globin's own ornaments.
 
