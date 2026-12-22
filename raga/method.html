@@ -35,119 +35,104 @@ nav.toc{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.9rem;margin:1rem 0
 </head>
 <body>
 <main>
-<div class="eyebrow">The Beakers · research draft · December 2026</div>
+<div class="eyebrow">The Beakers · research draft · revised 22 December 2026</div>
 <h1>How a protein is sung in a rāga</h1>
-<p>We turn a protein into a melody in a rāga by fixed rules, so that the protein can be read back from the melody. We ask you to judge by ear whether the result sounds like the rāga, and where it does not. So far every judgement has come from a computer. One listener who is not a musician has tried the page.</p>
+<p>We sing a protein in a rāga by a fixed table of phrases, so that the protein can be read back from the melody. We ask you to judge by ear whether the result sounds like the rāga, and where it does not. So far every judgement has come from a computer. No musician has heard it.</p>
 <p><a class="cta" href="listen.html">Go to the listening page</a></p>
 <p class="muted">It needs headphones and about 20 minutes. The sound is a plain synthesised voice over a drone, with a simple drum click. It is not a real instrument and not a recording.</p>
-<nav class="toc" aria-label="Sections"><a href="#materials">Materials</a><a href="#rules">Rules</a><a href="#page">The page</a><a href="#checks">Checks</a><a href="#weak">Weaknesses</a><a href="#questions">Questions for you</a></nav>
+<nav class="toc" aria-label="Sections"><a href="#idea">The idea</a><a href="#materials">Materials</a><a href="#rules">The code</a><a href="#page">The page</a><a href="#checks">Checks</a><a href="#weak">Weaknesses</a><a href="#questions">Questions for you</a></nav>
 
-<div class="card"><p>We are not claiming that proteins are music, or that a rāga and a protein family are the same kind of thing. The claim is narrower: the rules below carry the protein exactly, and the computer scores the result as closer to real singing than earlier protein-music methods. Your ear is the test of the second half.</p></div>
+<h2 id="idea">The idea</h2>
+<p>Scientists have turned proteins into music for forty years, almost always by giving each building block of the protein one note. That fits music written in staff notation, where the note is the unit. A rāga is not a set of notes. It is a way of moving between them. So we asked what happens if each building block is sung as a short movement of the rāga, a phrase, and not as a note.</p>
+<div class="card"><p>We are not claiming that proteins are music, or that this way is better than the older one. They are two styles. The claim is narrower: the table below carries the protein exactly, and a computer scores the result as close to real singing in its note-to-note movement. Your ear is the test of the second half.</p></div>
 
 <h2 id="materials">The two materials</h2>
 <h3>The music</h3>
-<p>945 recordings of Hindustani and Carnatic performances from research collections (Saraga and the Indian art music raga recognition dataset), already transcribed by computer into notes: 807,097 notes in all. For each note we keep the svara and octave, its length relative to the recording's median note, whether it is held steady, glided or oscillated, where it sits in its phrase, and the pause before it. A phrase is the run of notes between two pauses of half a second or more.</p>
-<p>Ten rāgas are used for the melodies: Yaman, Bhoopali, Todi, Bihag, Malkauns, Bhimpalasi, Bhairavi, Kalyani, Hanumatodi and Mohanam.</p>
+<p>945 recordings of Hindustani and Carnatic performances from research collections (Saraga and the Indian art music raga recognition dataset), already transcribed by computer into notes: 807,097 notes in all. A phrase is the run of notes between two pauses of half a second or more. The transcription keeps only the steady part of each note, so most of the gamaka is lost. About 9 in 100 transcribed notes fall outside the scale of their rāga. We removed every phrase that had such a note.</p>
 <h3>The proteins</h3>
-<p>A protein is a row of beads (residues) of 20 kinds. Relatives in a family line up bead by bead, so every bead has a numbered place, called a column. Parts of the row coil into a spring (helix), parts lie stretched (strand), the rest is loose. Some beads are hidden inside the folded protein (buried), some face the water (exposed).</p>
-<p>We use 40 families and 600 proteins with known shapes. The three you will hear are a globin (the family of haemoglobin) in Yaman, a small domain called SH3 in Mohanam, and a DNA-binding domain called TetR in Kalyani.</p>
-<p>The choice of rāga for a family is arbitrary. We tested whether protein clans could be laid out on the 72 melakartas in a meaningful way, and they could not: the assignment was unstable and no better than a random one.</p>
+<p>A protein is a chain of building blocks (residues) of 20 kinds, written with letters or three-letter names such as Gly, Pro and Glu. Parts of the chain coil into a spring (helix), parts lie stretched (strand), the rest is loose. Some residues are hidden inside the folded protein (buried) and some face the water (exposed).</p>
+<p>You will hear the start of four human proteins: beta-globin (part of haemoglobin), collagen, the prion protein and huntingtin.</p>
 
-<h2 id="rules">The rules</h2>
-<p>The version we recommend has three parts: the voice carries which bead it is, the ornament on a phrase's last note carries small chemical differences, and a drum carries the shape.</p>
-<h3>The voice: one short phrase per bead</h3>
-<ol>
-<li>Each family has one rāga and keeps it.</li>
-<li>Each bead is one phrase of 1 to 4 notes, taken from the phrases found in real recordings of that rāga. A phrase starts from the note where the last one stopped.</li>
-<li>Each column has its own closing note, chosen from the notes on which singers of that rāga most often end phrases. Whoever sings that column ends there. So a changed bead changes one phrase, and two relatives meet again at once.</li>
-<li>The bead the family uses most at a column gets the commonest phrase of the rāga. A rare bead gets a rarer phrase. What is typical in the protein sounds typical in the rāga.</li>
-<li>If a relative has no bead at a column, it sings a phrase kept for "nothing here".</li>
-</ol>
-<h3>The ornament: shades for similar beads</h3>
-<p>Beads that are chemically alike form eight groups. The group picks the phrase. The bead inside the group picks how the last note is sung. A mild change in the protein keeps the phrase and shades its last note. A strong change brings a new phrase.</p>
+<h2 id="rules">The code</h2>
+<h3>The voice: one phrase for each residue</h3>
+<p>For a rāga we found the note on which singers most often end their phrases (in Yaman, Ga). We then took the 20 commonest phrases that singers sing from that note and back to it. The commonest residue gets the commonest phrase. This is the whole table for Yaman. Ma is tivra, and a dot after a note means the lower octave.</p>
 <div class="wrap"><table>
-<tr><th>Rank of the bead inside its group, at that column</th><th>Last note of the phrase</th></tr>
-<tr><td>Commonest</td><td>Steady</td></tr>
-<tr><td>2nd</td><td>Glide</td></tr>
-<tr><td>3rd</td><td>Oscillation</td></tr>
-<tr><td>4th</td><td>Glide, then oscillation</td></tr>
-<tr><td>5th</td><td>Oscillation, then glide</td></tr>
+<tr><th>Residue</th><th>Phrase, sung from Ga and back to Ga</th><th>Times found in the recordings</th><th>Different singers</th></tr>
+<tr><td>Leu</td><td>R G</td><td class="n">245</td><td class="n">10</td></tr>
+<tr><td>Ala</td><td>M G</td><td class="n">74</td><td class="n">10</td></tr>
+<tr><td>Gly</td><td>R S G</td><td class="n">60</td><td class="n">7</td></tr>
+<tr><td>Val</td><td>P G</td><td class="n">55</td><td class="n">8</td></tr>
+<tr><td>Glu</td><td>P R G</td><td class="n">51</td><td class="n">5</td></tr>
+<tr><td>Asp</td><td>S G</td><td class="n">31</td><td class="n">7</td></tr>
+<tr><td>Ile</td><td>M R G</td><td class="n">30</td><td class="n">9</td></tr>
+<tr><td>Lys</td><td>R M G</td><td class="n">26</td><td class="n">7</td></tr>
+<tr><td>Ser</td><td>S R G</td><td class="n">21</td><td class="n">5</td></tr>
+<tr><td>Thr</td><td>R S R G</td><td class="n">16</td><td class="n">5</td></tr>
+<tr><td>Arg</td><td>M P G</td><td class="n">11</td><td class="n">5</td></tr>
+<tr><td>Phe</td><td>P M G</td><td class="n">11</td><td class="n">5</td></tr>
+<tr><td>Pro</td><td>R N. R G</td><td class="n">10</td><td class="n">5</td></tr>
+<tr><td>Asn</td><td>M P M G</td><td class="n">10</td><td class="n">4</td></tr>
+<tr><td>Tyr</td><td>N. R G</td><td class="n">9</td><td class="n">5</td></tr>
+<tr><td>Gln</td><td>R N. G</td><td class="n">7</td><td class="n">4</td></tr>
+<tr><td>His</td><td>S N. R G</td><td class="n">7</td><td class="n">4</td></tr>
+<tr><td>Met</td><td>M P R G</td><td class="n">7</td><td class="n">3</td></tr>
+<tr><td>Cys</td><td>R S N. G</td><td class="n">6</td><td class="n">4</td></tr>
+<tr><td>Trp</td><td>N. G</td><td class="n">5</td><td class="n">4</td></tr>
+</table></div>
+<p>A protein is sung residue by residue, each phrase with the note lengths of one real singing of it. To read the melody back, cut it at each return to Ga and look the phrase up.</p>
+<h3>Three forms</h3>
+<div class="wrap"><table>
+<tr><th>Form</th><th>What decides the phrase</th><th>What it is for</th></tr>
+<tr><td>Simple</td><td>The residue alone: the table above</td><td>Plain and exact. A repeat in the protein is an exact repeat in the melody. It is monotonous.</td></tr>
+<tr><td>Varied</td><td>The residue and the kind of residue before it: four phrases for each residue, 80 in all</td><td>Closer to singing. The rarer phrases were found only once or twice in the recordings.</td></tr>
+<tr><td>Anchored</td><td>The residue and its place among its relatives: each place has its own closing note</td><td>Relatives end each place on the same note. Needs a family of proteins lined up.</td></tr>
 </table></div>
 <h3>The drum: the shape</h3>
-<p>One stroke for every bead, on the first note of its phrase.</p>
+<p>One stroke for every residue, on the first note of its phrase.</p>
 <div class="wrap"><table>
-<tr><th>Shape</th><th>Right hand</th><th>Strength</th><th>Cycle</th></tr>
-<tr><td>Helix, first of seven</td><td>Na</td><td>Strong</td><td>7 beads</td></tr>
+<tr><th>Shape</th><th>Right hand</th><th>Strength</th><th>Count</th></tr>
+<tr><td>Helix, first of seven</td><td>Na</td><td>Strong</td><td>7 residues</td></tr>
 <tr><td>Helix, beats 2 to 7</td><td>Tin</td><td>Medium</td><td></td></tr>
-<tr><td>Strand, first of two</td><td>Tun</td><td>Strong</td><td>2 beads</td></tr>
+<tr><td>Strand, first of two</td><td>Tun</td><td>Strong</td><td>2 residues</td></tr>
 <tr><td>Strand, second of two</td><td>Te</td><td>Medium</td><td></td></tr>
 <tr><td>Loose</td><td>Ti</td><td>Light</td><td>None</td></tr>
 </table></div>
-<p>The left hand gives depth: an open ringing stroke (Ge) for a buried bead, a closed one (Ke) for in between, silent for exposed. When the shape changes, the running cycle is dropped and a new one starts at one. The drum follows the protein. It is not a tāla.</p>
+<p>The left hand gives depth: an open ringing stroke (Ge) for a buried residue, a closed one (Ke) for in between, silent for exposed. When the shape changes, the count starts again at one. The drum follows the protein. It is not a tāla.</p>
 <p class="muted">The stroke names come from general knowledge, and no tabla or mridangam player has checked them. The page plays the drum only as a click (tall for strong) with a low thud for the left hand.</p>
-<h3>Note lengths</h3>
-<p>Each phrase borrows the note lengths of one real singing of that same phrase. Which one is fixed by the column, so the lengths carry nothing about the protein.</p>
-<h3>Reading it back</h3>
-<p>From the notes with their ornaments, the family's table and the rāga's phrase list, the protein is recovered bead for bead. The shape and depth come back from the drum strokes alone. This was exact in 600 of 600 proteins.</p>
-<div class="card"><p><strong>The sound and the meaning.</strong> The rāga-like sound comes from the rules, since every phrase is a real one. The protein decides only which phrase comes next. A shuffled protein sounds nearly as much like the rāga as a real one by the computer's score.</p></div>
 
 <h2 id="page">What is on the listening page</h2>
-<p>Every piece is 75 seconds or less. Longer melodies are cut at a phrase end.</p>
 <div class="wrap"><table>
 <tr><th>Group</th><th>What you hear</th><th>What to listen for</th></tr>
-<tr><td>Next to real singing</td><td>A real singer's notes in Yaman from a transcription, played by the same synthesiser; the globin under our rules; the globin with the singer's note lengths; two controls (notes generated from Yaman's note-to-note habits, and random notes of Yaman)</td><td>Does the protein sound like Yaman, or only like its scale?</td></tr>
-<tr><td>One protein, six rules</td><td>The same globin under a plain note-per-bead table, our earlier rules, and the recommended version</td><td>Which versions sound like the rāga at all</td></tr>
-<tr><td>Three proteins</td><td>Globin in Yaman, SH3 in Mohanam, TetR in Kalyani, each beside real singing in that rāga</td><td>Whether the three rāgas are recognisable</td></tr>
-<tr><td>The family theme and a member</td><td>The melody of the family's most usual beads, then one member</td><td>Whether the member sounds like a variation</td></tr>
-<tr><td>Two relatives together</td><td>Two related proteins as two voices, column by column</td><td>They sing in unison where their beads agree</td></tr>
-<tr><td>Down a lineage</td><td>A reconstructed ancestor, a middle step and the living protein</td><td>How much changes at each step</td></tr>
-<tr><td>Experiments that did not convince us</td><td>The drone as family, free rhythm for disordered parts, continuous ornament</td><td>Whether you agree they fail</td></tr>
-<tr><td>Blind questions</td><td>Pairs of pieces, with the answers hidden until you choose</td><td>See the last section</td></tr>
+<tr><td>Next to real singing</td><td>A real singer's notes in Yaman from a transcription, played by the same synthesiser; beta-globin in the simple, varied and anchored forms; a plain one-note-per-residue table; random notes of Yaman</td><td>Does the protein sound like Yaman, or only like its scale? Which form is nearest?</td></tr>
+<tr><td>Repeats</td><td>Huntingtin with 21 and with 45 glutamines in a row; collagen, where glycine is every third residue; the prion protein, where one line of eight residues comes four times</td><td>Whether the repeat is heard, and whether it is bearable</td></tr>
+<tr><td>One change</td><td>Beta-globin, normal and with the sickle-cell change (one residue)</td><td>Whether one changed phrase can be heard</td></tr>
+<tr><td>Three rāgas</td><td>The same globin in Yaman, Malkauns and Mohanam</td><td>Whether the three rāgas are recognisable</td></tr>
+<tr><td>Blind questions</td><td>Pairs of pieces, with the answers hidden until you choose</td><td>Please do these first</td></tr>
 </table></div>
-<p>The real singing on the page is the singer's held notes and pauses played by the synthesiser, with each slide between notes played as a smooth slide to the next note. A few seconds of fast movement between notes are left out, and each piece says how many. The recordings themselves are not on the page. Much of what makes singing sound like singing is therefore missing from the real excerpt too.</p>
+<p>The real singing on the page is the singer's held notes and pauses played by the synthesiser. The recordings themselves are not on the page, so much of what makes singing sound like singing is missing from the real excerpt too.</p>
 
 <h2 id="checks">How it was checked by computer</h2>
-<p>Two versions of our rules pass all five checks, both narrowly on the second one; no earlier method passes all five. Each check was run on 600 proteins in 40 families.</p>
-<ol>
-<li><strong>Is the protein kept?</strong> Can every bead be read back from the melody.</li>
-<li><strong>Do relatives sound alike?</strong> Agreement between how different two melodies are and how distantly related the two proteins are (0 = none, 1 = perfect), inside one family and one rāga.</li>
-<li><strong>Is the shape audible?</strong> How much better than guessing a simple program tells helix, strand and loose parts from nine notes at a time.</li>
-<li><strong>Is it like the rāga?</strong> Where the melody falls between random notes (0) and real singing (1), judged by the note-to-note habits of singers the rules never saw.</li>
-<li><strong>Does the protein matter?</strong> Whether the melody changes when the protein is shuffled.</li>
-</ol>
+<p>We scored 572 proteins from 40 families that were not used when the code was made. "Like the rāga" is 0 for random notes and 1 for real singing, judged on the movement from note to note by singers the code never saw. "Relatives alike" is the agreement between how different two melodies are and how distantly related the two proteins are.</p>
 <div class="wrap"><table>
-<tr><th>Rules</th><th>Protein kept</th><th>Relatives alike</th><th>Shape, points over guessing</th><th>Like the rāga</th></tr>
-<tr><td>Earlier method: 13 notes for 20 beads</td><td class="n">81%</td><td class="n">0.59</td><td class="n">+19</td><td class="n">0.51</td></tr>
-<tr><td>Plain table: one note per bead, 20 notes</td><td class="n">Exact</td><td class="n">0.59</td><td class="n">+23</td><td class="n">0.17</td></tr>
-<tr><td>Plain table plus shape in length and loudness</td><td class="n">Exact</td><td class="n">0.59</td><td class="n">+64</td><td class="n">0.23</td></tr>
-<tr><td>Seven-note table by frequency</td><td class="n">63%</td><td class="n">0.48</td><td class="n">+14</td><td class="n">0.90</td></tr>
-<tr class="ours"><td>Our first rules (phrases, no fixed closing note)</td><td class="n">Exact</td><td class="n">0.14</td><td class="n">0</td><td class="n">1.01</td></tr>
-<tr class="ours"><td>Phrases with a closing note per column</td><td class="n">Exact</td><td class="n">0.49</td><td class="n">0</td><td class="n">0.90</td></tr>
-<tr class="ours"><td>The same plus accents and bent note lengths</td><td class="n">Exact</td><td class="n">0.49</td><td class="n">+52</td><td class="n">0.90</td></tr>
-<tr class="ours"><td>The same plus drum line (shape on the drum)</td><td class="n">Exact</td><td class="n">0.49</td><td class="n">+63</td><td class="n">0.90</td></tr>
-<tr class="ours"><td>Shades added (ornament for similar beads)</td><td>Exact, with ornaments</td><td class="n">0.51</td><td>on the drum</td><td class="n">0.91</td></tr>
+<tr><th>Code</th><th>Protein read back</th><th>Relatives alike</th><th>Like the rāga</th><th>Different notes used, against real singing</th></tr>
+<tr><td>Plain table: one note per residue, 20 notes</td><td class="n">Exact</td><td class="n">0.70</td><td class="n">0.09</td><td>Far more</td></tr>
+<tr><td>Earlier method: 13 notes for 20 residues</td><td class="n">64 in 100</td><td class="n">0.69</td><td class="n">0.12</td><td>About the same</td></tr>
+<tr class="ours"><td>Simple form</td><td class="n">Exact</td><td class="n">0.63</td><td class="n">1.19</td><td>Clearly fewer</td></tr>
+<tr class="ours"><td>Varied form</td><td class="n">Exact</td><td class="n">0.61</td><td class="n">1.00</td><td>Somewhat fewer</td></tr>
+<tr class="ours"><td>Anchored form</td><td class="n">Exact</td><td class="n">0.63</td><td class="n">0.99</td><td>About the same</td></tr>
 </table></div>
-<p class="muted">Rows with a blue edge are ours.</p>
-<p>The plain tables keep relatives alike but do not sound like the rāga. Our first rules sounded like the rāga, but one changed bead altered 36 notes, so relatives sounded unrelated. Fixing a closing note per column cut that to 1.7 notes. The recommended version, drum plus shades, was not scored as one run; its numbers follow from the two parts.</p>
-<h3>Devices tried and dropped</h3>
-<ul>
-<li>The drone as family (a phrase comes home to Sa or Pa when the bead is the family's usual one): the meaning is exact, but relatives sound less alike (0.37) and the family's own melody shrinks to Sa, Pa, Sa, Pa.</li>
-<li>Free rhythm for disordered parts: exact, but unlike real singing, and it touches 4% of beads.</li>
-<li>Continuous ornament depth and speed: exact, but 55% of long notes fall outside what singers do.</li>
-<li>Rāga versions of other published methods: a rāga's scale alone, with one note per bead, leaps about an octave on average and scores no closer to the rāga than random notes from it.</li>
-</ul>
-<h3>One listener so far</h3>
-<p>A non-musician answered five blind questions and got four right: the closer pair of relatives, the mostly-helix protein, the rāga version against the plain table, and the real protein against a shuffled one. He did not hear a single changed bead in a 47-bead protein. Two of those questions had pieces of unequal length, which has since been fixed.</p>
+<p class="muted">Rows with a blue edge are ours. A score above 1 means more predictable than real singing, not better.</p>
+<p>The plain tables keep relatives alike a little better, but do not move like the rāga. The phrase code moves like the rāga by this score. That is only a score on short movements, which is why we need you.</p>
 
 <h2 id="weak">Known weaknesses</h2>
 <ul>
-<li><strong>No trained ear has judged it.</strong> "Like the rāga" means a statistical score on note-to-note moves. It does not test calana, the weight of vādī and samvādī, or whether a phrase is allowed where it is placed.</li>
-<li><strong>Phrases are found by pauses.</strong> A phrase here is what lies between two silences of half a second. It may not match what a musician calls a phrase. A test of whether rāga phrases behave like fixed positions found no support, and that test could not see phrases defined by gamaka.</li>
-<li><strong>Gamaka is reduced to three classes:</strong> steady, glide, oscillation. The transcriptions are automatic and contain errors.</li>
-<li><strong>The closing notes are mostly just the commonest notes of each rāga,</strong> 7 to 11 of them. They are not a sharp set of nyāsa svaras.</li>
-<li><strong>Relatives are easier to tell apart with a plain table.</strong> On that check the plain table scores 0.59 and our best version 0.51. Part of our score comes from relatives sharing the same empty columns. With that removed it is 0.36 against 0.52.</li>
-<li><strong>The drum is not a tāla.</strong> Fewer than half of the beads (46%) sit in complete cycles, and the metre changes every five strokes on average.</li>
-<li><strong>A single changed bead is hard to hear.</strong> It alters one phrase out of dozens.</li>
+<li><strong>No trained ear has judged it.</strong> "Like the rāga" looks at most three notes back. It does not test calana, the weight of vādī and samvādī, or whether a phrase is allowed where it is placed.</li>
+<li><strong>Phrases are found by pauses.</strong> A phrase here is what lies between two silences of half a second. It may not match what a musician calls a phrase.</li>
+<li><strong>Gamaka is almost absent.</strong> The notes are steady, and the movement between notes, which is much of the rāga, is not there.</li>
+<li><strong>Every phrase comes home to the same note</strong> in the simple and varied forms. In Yaman that is Ga after every residue.</li>
+<li><strong>The scales were written from memory.</strong> We took the notes of each Hindustani rāga, and its āroha and avaroha, from general knowledge and have not checked them against a book. Please tell us if anything is wrong.</li>
+<li><strong>Some rare phrases in the varied form carry a very long held note.</strong> None is in the pieces on the page.</li>
+<li><strong>The drum is not a tāla.</strong></li>
 <li><strong>Hindustani and Carnatic rāgas are treated alike,</strong> and the page plays both with the same synthesiser and tuning.</li>
 </ul>
 
@@ -155,13 +140,13 @@ nav.toc{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.9rem;margin:1rem 0
 <p>Please answer the blind questions on the <a href="listen.html">listening page</a> first, and use its "Copy answers" button to send them back. Then, in your own words:</p>
 <ol>
 <li>In "Next to real singing", does the protein in Yaman sound like Yaman, like a student's exercise in Yaman, or like notes of the scale with no rāga? What is the first thing that gives it away?</li>
-<li>Are any phrases wrong for the rāga, or right in themselves but wrongly joined? If you can, name the time in the piece.</li>
-<li>Is Mohanam recognisable in the SH3 piece and Kalyani in the TetR piece? Can you tell Yaman from Kalyani here?</li>
-<li>Do the phrase endings sound like resting points, or arbitrary?</li>
-<li>Are the ornaments on last notes (steady, glide, oscillation) placed where a singer could place them? Which svaras in these rāgas should never take the oscillation we give them?</li>
-<li>The drum: does the seven-beat pattern for helix and two-beat pattern for strand help you hear a change, or does it only disturb? Would a fixed tāla with the shape shown some other way be better?</li>
-<li>In the duet, can you hear when the two voices agree and when they part?</li>
-<li>Which rāga rule are we missing that would matter most: āroha and avaroha direction, pakad, vādī and samvādī, something else?</li>
+<li>Which form is nearest to the rāga: simple, varied or anchored?</li>
+<li>Look at the table of 20 phrases. Are any of them wrong for Yaman, or right in themselves but wrong when joined one after another? Which phrases of Yaman are missing that you would expect?</li>
+<li>Is returning to Ga after every phrase acceptable, or does it kill the rāga? Which note or notes should phrases rest on?</li>
+<li>Are Malkauns and Mohanam recognisable in the globin pieces?</li>
+<li>In the repeats (huntingtin, collagen, prion): is a phrase sung 21 times in a row something a singer could do? How would a singer vary it and still keep it the same phrase?</li>
+<li>The drum: does the count of seven for helix and of two for strand help you hear a change, or does it only disturb? Would a fixed tāla be better?</li>
+<li>Which rule of the rāga are we missing that would matter most: āroha and avaroha direction, pakad, vādī and samvādī, gamaka, something else?</li>
 <li>Is there any version on the page you could bear to sing or teach from?</li>
 </ol>
 <p>A short spoken or written answer to each is enough. Where you disagree with the computer's score, your judgement is the one we will report.</p>
